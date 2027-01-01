@@ -1,0 +1,17 @@
+# Node / pnpm
+node_modules/
+dist/
+*.log
+
+# Rust
+target/
+
+# Local dev data (embedded PostgreSQL etc.)
+.dev/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Tauri generated
+apps/desktop/src-tauri/gen/
