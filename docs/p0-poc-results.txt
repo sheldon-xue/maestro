@@ -1,0 +1,60 @@
+Maestro × Orca P0 Local Contract POC Results
+Date: 2026-12-30
+Host: Linux 6.18.64 x86_64
+Node: v22.16.0
+Git: git version 2.47.3
+Rust: NOT INSTALLED
+Cargo: NOT INSTALLED
+pnpm: NOT INSTALLED
+Agent CLIs: none found in PATH
+--- PROCESS HOST CONTRACT POC ---
+{
+  "host": "linux",
+  "node": "v22.16.0",
+  "tests": [
+    "PASS spawn + UTF-8 stdout/stderr capture",
+    "PASS bounded output capture (head strategy, 32-byte cap)",
+    "PASS timeout + process-group termination of parent and child on this POSIX host"
+  ]
+}
+--- PTY WIRE CONTRACT POC ---
+{
+  "tests": [
+    "PASS length-prefixed frame encode/decode",
+    "PASS JSON event frame",
+    "PASS binary PTY data frame with PTY id + foreground PGID + raw bytes",
+    "PASS UTF-8 payload preserved as raw bytes",
+    "PASS oversized frame rejected",
+    "PASS truncated frame rejected"
+  ],
+  "note": "Protocol compatibility harness only; not a compiled Orca Rust PTY Host integration test."
+}
+--- EXECUTION ATTEMPT / SESSION IDENTITY POC ---
+{
+  "tests": [
+    "PASS stale Attempt completion is fenced and cannot complete current NodeRun",
+    "PASS current Attempt completion accepted exactly once",
+    "PASS Maestro logical Session ID remains stable while Provider Session changes"
+  ]
+}
+--- RUNTIME PART GRAPH POC ---
+{
+  "order": [
+    "host",
+    "process",
+    "pty",
+    "session",
+    "workspace",
+    "agentAdapter",
+    "events"
+  ],
+  "tests": [
+    "PASS Runtime Part dependency graph produces a valid construction order",
+    "PASS circular Part dependency is rejected",
+    "PASS unknown dependency is rejected by the same resolver"
+  ]
+}
+--- GIT WORKTREE / CLAIM POC ---
+PASS concurrent claim: exactly one main-branch push wins
+PASS worktree created only after claim synchronization
+PASS feature branch implementation, merge, main completion update, cleanup
