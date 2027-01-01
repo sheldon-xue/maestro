@@ -1,5 +1,5 @@
 path	bytes	lines
-00_Product_Baseline/Maestro_L0_Product_Requirements_PRD_v1.0.md	38466	537
+00_Product_Baseline/Maestro_L0_Product_Requirements_PRD_v1.0.md	38625	537
 00_Product_Baseline/Maestro_Prototype_PRD_Implementation_Alignment_v1.0.md	2448	35
 01_Module_PRDs/01_Maestro_Workbench_PRD_v1.0.md	27977	366
 01_Module_PRDs/02_Work_Center_PRD_v1.0.md	25064	312
@@ -13,7 +13,7 @@ path	bytes	lines
 01_Module_PRDs/10_Knowledge_Center_PRD_v1.0.md	19078	247
 01_Module_PRDs/11_System_Settings_PRD_v1.0.md	20028	253
 02_Traceability_and_Acceptance/Maestro_End_to_End_Acceptance_Scenarios_v1.0.md	7334	77
-02_Traceability_and_Acceptance/Maestro_Requirements_Traceability_Matrix_v1.0.md	7737	67
+02_Traceability_and_Acceptance/Maestro_Requirements_Traceability_Matrix_v1.0.md	223761	1047
 03_Module_Agent_Briefs/Agent_Task_00_Cross_Module_Integration_Review.md	1763	24
 03_Module_Agent_Briefs/Agent_Task_01_Maestro_Workbench.md	2978	41
 03_Module_Agent_Briefs/Agent_Task_02_Work_Center.md	2959	41
@@ -26,9 +26,16 @@ path	bytes	lines
 03_Module_Agent_Briefs/Agent_Task_09_Code_Review_&_Quality_Governance.md	3021	41
 03_Module_Agent_Briefs/Agent_Task_10_Knowledge_Center.md	2954	41
 03_Module_Agent_Briefs/Agent_Task_11_System_Settings.md	2993	41
-README.md	3016	45
-document_inventory.tsv	1414	21
-manifest.json	2327	-
+04_Global_Specs/Decision_Record_v1.0.md	16446	83
+04_Global_Specs/G0_3_Summary_and_Handoff.md	4278	37
+04_Global_Specs/G0_4_Blocker_Closure_Report.md	38523	180
+04_Global_Specs/Global_Field_Dictionary_v1.0.md	172333	934
+04_Global_Specs/Global_Performance_Metrics_v1.0.md	64446	287
+04_Global_Specs/Global_Permission_Matrix_v1.0.md	46131	304
+04_Global_Specs/Global_State_Machines_v1.0.md	111803	707
+README.md	4360	49
+document_inventory.tsv	2693	43
+manifest.json	3119	-
 source_baselines/Maestro_AI_Software_Organization_产品设计总纲.md	68420	1151
 source_baselines/Maestro_AI_Software_Organization_迭代规划.md	41719	1113
 source_baselines/Maestro_Product_Requirements_PRD_v1.1.md	110273	1482

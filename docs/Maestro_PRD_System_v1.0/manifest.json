@@ -2,6 +2,17 @@
   "product": "Maestro",
   "baseline_version": "1.0",
   "date": "2027-01-01",
+  "g0_3": {
+    "signed_date": "2027-01-01",
+    "signer": "产品负责人薛帅辉",
+    "decision_record": "04_Global_Specs/Decision_Record_v1.0.md",
+    "l0_decision_changes": 0,
+    "text_layer": "FROZEN",
+    "runtime_layer": "NOT_TESTED",
+    "pass": 0,
+    "go_scope": "有条件 GO，仅允许进入 I0；不得宣布完全冻结或放行 I1–I8 标 PASS",
+    "xdr_23_performance_values": "NOT_FROZEN"
+  },
   "modules": [
     {
       "id": "01",
@@ -85,6 +96,13 @@
     "00_Product_Baseline/Maestro_L0_Product_Requirements_PRD_v1.0.md",
     "00_Product_Baseline/Maestro_Prototype_PRD_Implementation_Alignment_v1.0.md",
     "02_Traceability_and_Acceptance/Maestro_Requirements_Traceability_Matrix_v1.0.md",
-    "02_Traceability_and_Acceptance/Maestro_End_to_End_Acceptance_Scenarios_v1.0.md"
+    "02_Traceability_and_Acceptance/Maestro_End_to_End_Acceptance_Scenarios_v1.0.md",
+    "04_Global_Specs/Decision_Record_v1.0.md",
+    "04_Global_Specs/G0_3_Summary_and_Handoff.md",
+    "04_Global_Specs/G0_4_Blocker_Closure_Report.md",
+    "04_Global_Specs/Global_Field_Dictionary_v1.0.md",
+    "04_Global_Specs/Global_State_Machines_v1.0.md",
+    "04_Global_Specs/Global_Permission_Matrix_v1.0.md",
+    "04_Global_Specs/Global_Performance_Metrics_v1.0.md"
   ]
 }

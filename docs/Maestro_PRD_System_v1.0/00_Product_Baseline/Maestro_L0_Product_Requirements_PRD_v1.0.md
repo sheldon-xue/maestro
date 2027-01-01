@@ -495,7 +495,7 @@ Daemon/后端领域服务是执行状态事实来源。状态改变必须写入�
 | L0-D11 | Execution Assignment、Attempt、Session 是独立层级 | 06 |
 | L0-D12 | Execution Outcome、Quality Result、Business Acceptance 分离 | 06、09 |
 | L0-D13 | 七个一级导航与现有 Workbench 交互框架保持一致；L1 能力范围不限于原型入口 | 01–11 |
-| L0-D14 | Git Claim 必须先在 main 将 claimed 状态推到远端，成功后才创建功能分支 | 02、08 |
+| L0-D14 | Git Claim 必须先在 main 将 claimed 状态推到远端，成功后才创建功能分支 | **主责 08**（远端 main 原子推送、Worktree 与清理，`WS-GIT-001–010`）/ **协作 02**（Work Task 业务状态约束与门禁，`WC-CLAIM-001–006`） |
 | L0-D15 | 所有迭代任务均需真实客户端操作验证并形成证据 | 全模块 |
 
 ---
