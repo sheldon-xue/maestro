@@ -91,24 +91,54 @@
 
 ## 工具与身份
 
-- 使用 npm 版 lark-cli：`/Users/xuesh/.npm-global/lib/node_modules/@larksuite/cli/bin/lark-cli`（v1.0.102，绑定账号 薛帅辉，`~/.lark-cli/config.json` appId `cli_abb8d5c09d38dbd4`），命令统一带 `--as user`。
-- 注意：PATH 上的 `lark-cli` 是豆包内置版（账号 夜寒花碎），对本知识库无权限（131006 permission_denied），不要用它操作本知识库。
+两条配置**都要保留**，执行时按当前机器的操作系统选择对应的一条，命令统一带 `--as user`：
+
+| 操作系统 | CLI 绝对路径 | 版本 | 绑定账号 | `~/.lark-cli/config.json` appId |
+|---|---|---|---|---|
+| macOS | `/Users/xuesh/.npm-global/lib/node_modules/@larksuite/cli/bin/lark-cli` | v1.0.102 | 薛帅辉 | `cli_abb8d5c09d38dbd4` |
+| Windows | `C:/Users/xuesh/nodejs/lark-cli.cmd`（同目录另有 `lark-cli` / `lark-cli.ps1`） | v1.0.102 | 薛帅辉 | `cli_abb82ccdd9f8dbeb` |
+
+- **选择规则**：先判定 `uname -s`（Git Bash / macOS）或 `$env:OS`（PowerShell）；macOS 用第一行绝对路径，Windows 用第二行绝对路径。两端账号均为薛帅辉，均对本知识库有权限，不允许混用或只保留其中一条。
+- **禁止使用 PATH 上的 `lark-cli`**：那是豆包内置版（账号 夜寒花碎），对本知识库无权限（`131006 permission_denied`）。无论 macOS 还是 Windows，都必须用上表中的绝对路径；批量脚本（如 Python `subprocess`）在 Windows 上须指向 `C:/Users/xuesh/nodejs/lark-cli.cmd`，不可直接写 `lark-cli`。
+- 执行前可用 `wiki +node-get --node-token H7CPwyUTLiVER2k7fgQcZwTinfe --as user` 验证所选 CLI 的身份与权限，返回 `ok: true` 且 `creator` 为薛帅辉（当前实测 `ou_b5303e7b3ae964b6000a18c5f28a5fa4`）后再写操作。
+
+跨平台命令前缀（在 shell 中先执行一次，下文示例统一用 `"$LARK_CLI"`）：
+
+```bash
+case "$(uname -s)" in
+  Darwin) LARK_CLI="/Users/xuesh/.npm-global/lib/node_modules/@larksuite/cli/bin/lark-cli" ;;
+  MINGW*|MSYS*|CYGWIN*) LARK_CLI="C:/Users/xuesh/nodejs/lark-cli.cmd" ;;
+  *) echo "Unsupported OS"; exit 1 ;;
+esac
+```
+
+PowerShell 对应写法：
+
+```powershell
+$LARK_CLI = if ($IsMacOS) {
+  "/Users/xuesh/.npm-global/lib/node_modules/@larksuite/cli/bin/lark-cli"
+} elseif ($env:OS -eq "Windows_NT") {
+  "C:/Users/xuesh/nodejs/lark-cli.cmd"
+} else { throw "Unsupported OS" }
+```
 
 ## 操作流程
+
+> 先按上文「选择规则」设置 `LARK_CLI`，下列命令中的 `"$LARK_CLI"` 即所选平台的绝对路径 CLI。
 
 ### 新增文档
 
 - 空白新建（之后直接在飞书里编辑，或再 `docs +update` 写入内容）：
 
 ```bash
-lark-cli wiki +node-create --parent-node-token H7CPwyUTLiVER2k7fgQcZwTinfe --title "<文档标题>" --as user
+"$LARK_CLI" wiki +node-create --parent-node-token H7CPwyUTLiVER2k7fgQcZwTinfe --title "<文档标题>" --as user
 ```
 
 - 由 Markdown 草稿创建（草稿放临时目录，`--content` 用 `@./<草稿文件名>` 相对路径；同步成功后删除本地草稿）：
 
 ```bash
 cd <草稿目录>
-lark-cli docs +create --doc-format markdown \
+"$LARK_CLI" docs +create --doc-format markdown \
   --title "<文档标题>" \
   --content "@./<草稿文件名>.md" \
   --parent-token H7CPwyUTLiVER2k7fgQcZwTinfe --as user
@@ -122,7 +152,7 @@ lark-cli docs +create --doc-format markdown \
 - 直接在飞书知识库文档里编辑；批量操作可用：
 
 ```bash
-lark-cli docs +update --doc "https://my.feishu.cn/wiki/<node_token>" \
+"$LARK_CLI" docs +update --doc "https://my.feishu.cn/wiki/<node_token>" \
   --command overwrite --doc-format markdown --content "@./<草稿>.md" --as user
 ```
 
@@ -131,8 +161,8 @@ lark-cli docs +update --doc "https://my.feishu.cn/wiki/<node_token>" \
 
 ### 重命名 / 删除文档
 
-- 重命名：`lark-cli drive +update-title --url '<wiki_url>' --title '<新标题>' --as user`（保留同一 node_token），随后更新「文档清单」。
-- 删除：`lark-cli wiki +node-delete --node-token <node_token> --obj-type docx --as user --yes`，随后从「文档清单」移除该行（同时删除本地不该留的副本）。
+- 重命名：`"$LARK_CLI" drive +update-title --url '<wiki_url>' --title '<新标题>' --as user`（保留同一 node_token），随后更新「文档清单」。
+- 删除：`"$LARK_CLI" wiki +node-delete --node-token <node_token> --obj-type docx --as user --yes`，随后从「文档清单」移除该行（同时删除本地不该留的副本）。
 
 ### 校验要求
 
