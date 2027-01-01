@@ -7,7 +7,7 @@
   - `docs/` 不再保留已同步到知识库的本地 Markdown；需要起草时可在本地（或临时目录）写草稿，同步到知识库后即删除本地草稿。
   - 新增、修改、重命名、删除都在知识库进行，并在下方「文档清单」登记。
 
-## 文档清单（2027-01-01 重建为分层目录结构）
+## 文档清单（2027-01-01 重建为分层目录结构，G0.3 裁决后同步更新）
 
 - 知识库入口（父节点）：[Maestro — AI Software Organization](https://my.feishu.cn/wiki/H7CPwyUTLiVER2k7fgQcZwTinfe)
   - node_token（父节点）：`H7CPwyUTLiVER2k7fgQcZwTinfe`
@@ -51,7 +51,8 @@
 | 子文档 | node_token |
 |---|---|
 | [Maestro 端到端验收场景集 v1.0](https://my.feishu.cn/wiki/RfkwwxMgYieeNyky0Oncw2hRn3c) | `RfkwwxMgYieeNyky0Oncw2hRn3c` |
-| [Maestro 需求追踪矩阵（L3） v1.0](https://my.feishu.cn/wiki/AtcowUm3DiCSdokSKdNckzBMnzL) | `AtcowUm3DiCSdokSKdNckzBMnzL` |
+| [Maestro 需求追踪矩阵（L3） v1.0 · 第 1/2 部分](https://my.feishu.cn/wiki/COvnwxbSLiCM3yks5AOckHABnRb) | `COvnwxbSLiCM3yks5AOckHABnRb` |
+| [Maestro 需求追踪矩阵（L3） v1.0 · 第 2/2 部分](https://my.feishu.cn/wiki/CF3ywT02EiVsNJkSPtlcv7ngnmd) | `CF3ywT02EiVsNJkSPtlcv7ngnmd` |
 
 ### 03 模块专家 Agent 任务书（Module Agent Briefs）
 
@@ -83,11 +84,27 @@
 | [Maestro × Orca P0 源码审查与 POC 报告](https://my.feishu.cn/wiki/VKQvwlqQ3ikhy2kQCHpc4VQYnXF) | `VKQvwlqQ3ikhy2kQCHpc4VQYnXF` |
 | [Maestro × Orca 源码复用审查清单](https://my.feishu.cn/wiki/Dk0BwFVLEiYdkok68YvceLx5n9V) | `Dk0BwFVLEiYdkok68YvceLx5n9V` |
 
+### 05 全局规格与 G0.3 裁决（Global Specs & Decisions）
+
+目录节点：[05 全局规格与 G0.3 裁决（Global Specs & Decisions）](https://my.feishu.cn/wiki/M5JmwtycJi430iktQpMc7XLHnDg) | `M5JmwtycJi430iktQpMc7XLHnDg`
+
+| 子文档 | node_token |
+|---|---|
+| [Maestro G0.3 产品决策记录（SIGNED · 24 项 XDR）](https://my.feishu.cn/wiki/REXGwTFadikbNXkLC1LcQPnxnbh) | `REXGwTFadikbNXkLC1LcQPnxnbh` |
+| [Maestro G0.3 裁决签署与修订包总览](https://my.feishu.cn/wiki/Ty7Fwg9q8iyOZ5kDxvmcGGk7n1g) | `Ty7Fwg9q8iyOZ5kDxvmcGGk7n1g` |
+| [Maestro G0.4 80 项 Blocker 闭环复核报告](https://my.feishu.cn/wiki/QMbEwxuPHiwG7UkrIe6c54e6nds) | `QMbEwxuPHiwG7UkrIe6c54e6nds` |
+| [Maestro 统一字段字典 v1.0（含 Schema 禁令）](https://my.feishu.cn/wiki/AhGPwSp4Ii8U5MkDRxdco2ZTnDe) | `AhGPwSp4Ii8U5MkDRxdco2ZTnDe` |
+| [Maestro 统一状态枚举与转换表 v1.0](https://my.feishu.cn/wiki/TKLvwCX4ni0n90kEQrFc4WTJn4e) | `TKLvwCX4ni0n90kEQrFc4WTJn4e` |
+| [Maestro 角色×范围×动作权限矩阵 v1.0](https://my.feishu.cn/wiki/UYVmwnAlEikGc7kBBqZcQsxJnmN) | `UYVmwnAlEikGc7kBBqZcQsxJnmN` |
+| [Maestro 全局性能指标口径表 v1.0](https://my.feishu.cn/wiki/GVU4wBXWMi6d10k3U9Hc3AlFn6c) | `GVU4wBXWMi6d10k3U9Hc3AlFn6c` |
+
 旧平铺 5 篇已删除；其中技术方案 v2.0、ADR v2.0、P0 审查与 POC 报告、源码复用审查清单内容已迁入 `04 技术与审查基线`，旧 PRD v1.0 由新体系替代。
+
+G0.3 签署裁决后同步：总览、L0、11 份 L1、追踪矩阵与技术架构已按 `04_Global_Specs/Decision_Record_v1.0.md` 更新；追踪矩阵因飞书 Docx 单表 2000 单元格上限与整篇导入超时，在线上拆为 `02` 目录下两篇（§1–§4 / §5–§8），本地 `docs/Maestro_PRD_System_v1.0/02_Traceability_and_Acceptance/Maestro_Requirements_Traceability_Matrix_v1.0.md` 保留完整单文件（§5.2 已拆为 5.2.1/5.2.2 两表，最大 1134 单元格）。全部目标能力维持 `NOT_TESTED/BLOCKED`、`PASS=0`，性能数值 `NOT_FROZEN`。
 
 按用户 2027-01-01 明确要求，`docs/Maestro_PRD_System_v1.0/` 在 Git 仓库保留完整副本（含 `source_baselines/` 原始输入材料，后者不同步到知识库），作为本次基线提交与审阅追溯；已同步的正文以知识库为唯一维护源。
 
-本地 `docs/` 现含 `Maestro_PRD_System_v1.0/`（Git 基线副本）及 3 个未同步的非 Markdown 附件：`maestro_workbench_prototype_v2.html`、`maestro_orca_p0_poc_bundle.zip`、`p0-poc-results.txt`。
+本地 `docs/` 现含 `Maestro_PRD_System_v1.0/`（Git 基线副本，含 G0.3 修订后的 `source_baselines/maestro_workbench_prototype_v2.html`）及 3 个未同步的非 Markdown 附件：`maestro_workbench_prototype_v2.html`（G0.3 前的历史附件，现行原型以 `Maestro_PRD_System_v1.0/source_baselines/` 内版本为准）、`maestro_orca_p0_poc_bundle.zip`、`p0-poc-results.txt`。
 
 ## 工具与身份
 
