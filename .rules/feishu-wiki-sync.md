@@ -7,27 +7,87 @@
   - `docs/` 不再保留已同步到知识库的本地 Markdown；需要起草时可在本地（或临时目录）写草稿，同步到知识库后即删除本地草稿。
   - 新增、修改、重命名、删除都在知识库进行，并在下方「文档清单」登记。
 
-## 知识库位置
+## 文档清单（2027-01-01 重建为分层目录结构）
 
 - 知识库入口（父节点）：[Maestro — AI Software Organization](https://my.feishu.cn/wiki/H7CPwyUTLiVER2k7fgQcZwTinfe)
   - node_token（父节点）：`H7CPwyUTLiVER2k7fgQcZwTinfe`
   - obj_token（父节点文档）：`PZbsdWcxBoAYQJxqUxRc2TgUnXg`
   - space_id：`7683189336593927346`
-  - 父节点文档只放 `<sub-page-list>`，子页面按创建顺序自动列出；不要在父节点放正文，也不要删掉 sub-page-list。
+  - 父节点文档只放 `<sub-page-list>`，不删除。
 
-## 文档清单
+总览：[Maestro PRD 文档体系 v1.0（总览）](https://my.feishu.cn/wiki/XuwrwR4zfi0aHgk7WCAc6GS2ngf) | `XuwrwR4zfi0aHgk7WCAc6GS2ngf`
 
-| 飞书知识库子文档 | node_token | obj_token |
-|---|---|---|
-| [Maestro 产品需求文档（PRD）](https://my.feishu.cn/wiki/KQ8uwWPMbiwsXrkt6czcTfM2n2b) | `KQ8uwWPMbiwsXrkt6czcTfM2n2b` | `C71adidmIo8CiexVwzOcK9QKnhe` |
-| [Maestro 技术方案与整体架构设计](https://my.feishu.cn/wiki/SVgxwfpGbiQBF3kUZXecHjNlnPf) | `SVgxwfpGbiQBF3kUZXecHjNlnPf` | `HGaxdYdxOoc171xbr4rcuvdYnKf` |
-| [Maestro Architecture Decision Records（ADR）v2.0](https://my.feishu.cn/wiki/QRMvwKeJzi0ZdEkRMApc4Jp1nCH) | `QRMvwKeJzi0ZdEkRMApc4Jp1nCH` | `VK7Rd2MK7okd6NxMatZczh8env0` |
-| [Maestro × Orca P0 源码审查与 POC 报告](https://my.feishu.cn/wiki/B1pTwyqTIiQPdOkEEtnck6ojnwf) | `B1pTwyqTIiQPdOkEEtnck6ojnwf` | `EClndYMhOoS3OXxlqQucPyLDnUd` |
-| [Maestro × Orca 源码复用审查清单](https://my.feishu.cn/wiki/FjATwqQXSiVtUfkWnmdcTqPbnfc) | `FjATwqQXSiVtUfkWnmdcTqPbnfc` | `IdG8dJKrmoRUgExMUvrcZe6Nnkf` |
+### 00 产品基线（Product Baseline）
 
-以上 5 篇的本地 Markdown 已删除，只以知识库版本为准。
+目录节点：[00 产品基线（Product Baseline）](https://my.feishu.cn/wiki/EUfgw0pIriBfp2kXTqecrmP2n5e) | `EUfgw0pIriBfp2kXTqecrmP2n5e`
 
-本地 `docs/` 仅剩未同步的非 Markdown 附件（不走本规则）：`maestro_workbench_prototype_v2.html`、`maestro_orca_p0_poc_bundle.zip`、`p0-poc-results.txt`。
+| 子文档 | node_token |
+|---|---|
+| [Maestro 产品总需求 PRD（L0）](https://my.feishu.cn/wiki/P3u0w4TRIi7O3tk9GILckuHLnGc) | `P3u0w4TRIi7O3tk9GILckuHLnGc` |
+| [Maestro 原型—PRD—实现一致性规则 v1.0](https://my.feishu.cn/wiki/OKG6wDbfDiz1BNkYICxcYzjknz0) | `OKG6wDbfDiz1BNkYICxcYzjknz0` |
+
+### 01 模块详细 PRD（Module PRDs）
+
+目录节点：[01 模块详细 PRD（Module PRDs）](https://my.feishu.cn/wiki/S7BUwP21yiBOvzkp5LxcvPmxn7f) | `S7BUwP21yiBOvzkp5LxcvPmxn7f`
+
+| 子文档 | node_token |
+|---|---|
+| [01 Maestro Workbench — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/GHiGwEeSviqJEWk3U2ac7ZkRnXe) | `GHiGwEeSviqJEWk3U2ac7ZkRnXe` |
+| [02 Work Center — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/XbPzwSzy7iw1PxkAz5PcdLqlnHe) | `XbPzwSzy7iw1PxkAz5PcdLqlnHe` |
+| [03 AI Organization — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/DxovwhC8IiuQWzk2C4icZlq9nE6) | `DxovwhC8IiuQWzk2C4icZlq9nE6` |
+| [04 Agent & Runtime Management — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/M8fJw3GCni4qKtkaYwwckUYEnhg) | `M8fJw3GCni4qKtkaYwwckUYEnhg` |
+| [05 Workflow Management — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/Fw7xwzngti5IkekivdtcgvEenlb) | `Fw7xwzngti5IkekivdtcgvEenlb` |
+| [06 Agent Execution Management — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/VXGTwdAW2iiLFukcUpqc1gc9nAb) | `VXGTwdAW2iiLFukcUpqc1gc9nAb` |
+| [07 Agent Collaboration Center — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/KRN5wCpeEijRMZk6svBcEspvnEc) | `KRN5wCpeEijRMZk6svBcEspvnEc` |
+| [08 Workspace & Git — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/W1F9wxuw9ihz0ckDEXOcOpH4nuj) | `W1F9wxuw9ihz0ckDEXOcOpH4nuj` |
+| [09 Code Review & Quality Governance — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/TCjdwQ3cHilpifkFirwcdMRjnWb) | `TCjdwQ3cHilpifkFirwcdMRjnWb` |
+| [10 Knowledge Center — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/XES1wrEUNi6Pc8k6VB8c27Cannb) | `XES1wrEUNi6Pc8k6VB8c27Cannb` |
+| [11 System Settings — 模块详细 PRD（L1）](https://my.feishu.cn/wiki/Sb6twuJjUi8DAvkFa5lcQ69lnZe) | `Sb6twuJjUi8DAvkFa5lcQ69lnZe` |
+
+### 02 追踪与验收（Traceability & Acceptance）
+
+目录节点：[02 追踪与验收（Traceability & Acceptance）](https://my.feishu.cn/wiki/QxxOwQitpiF5C9kg6CKcfcpBnE9) | `QxxOwQitpiF5C9kg6CKcfcpBnE9`
+
+| 子文档 | node_token |
+|---|---|
+| [Maestro 端到端验收场景集 v1.0](https://my.feishu.cn/wiki/RfkwwxMgYieeNyky0Oncw2hRn3c) | `RfkwwxMgYieeNyky0Oncw2hRn3c` |
+| [Maestro 需求追踪矩阵（L3） v1.0](https://my.feishu.cn/wiki/AtcowUm3DiCSdokSKdNckzBMnzL) | `AtcowUm3DiCSdokSKdNckzBMnzL` |
+
+### 03 模块专家 Agent 任务书（Module Agent Briefs）
+
+目录节点：[03 模块专家 Agent 任务书（Module Agent Briefs）](https://my.feishu.cn/wiki/MljlwHFHSi4KtkkmNS2caam3nXc) | `MljlwHFHSi4KtkkmNS2caam3nXc`
+
+| 子文档 | node_token |
+|---|---|
+| [11 模块 PRD 集成审查任务书](https://my.feishu.cn/wiki/IgcTwm6QkiQiJfkYpWdcpchAnkf) | `IgcTwm6QkiQiJfkYpWdcpchAnkf` |
+| [模块专家 Agent 任务书 — 01 Maestro Workbench](https://my.feishu.cn/wiki/PzN2wYWgBiMlU9k4xGAcU9PsnRf) | `PzN2wYWgBiMlU9k4xGAcU9PsnRf` |
+| [模块专家 Agent 任务书 — 02 Work Center](https://my.feishu.cn/wiki/R4XTwuU8cifSvVkWfcicwe15nug) | `R4XTwuU8cifSvVkWfcicwe15nug` |
+| [模块专家 Agent 任务书 — 03 AI Organization](https://my.feishu.cn/wiki/T4YQwdoBcih4MMkbDILctVn0nie) | `T4YQwdoBcih4MMkbDILctVn0nie` |
+| [模块专家 Agent 任务书 — 04 Agent & Runtime Management](https://my.feishu.cn/wiki/XyF6wiH6Si7qXLkq9g1cIb1WnKh) | `XyF6wiH6Si7qXLkq9g1cIb1WnKh` |
+| [模块专家 Agent 任务书 — 05 Workflow Management](https://my.feishu.cn/wiki/RzAywy81biQdYIkYm30cLgJ5nHc) | `RzAywy81biQdYIkYm30cLgJ5nHc` |
+| [模块专家 Agent 任务书 — 06 Agent Execution Management](https://my.feishu.cn/wiki/JQOHwpoMSi1YHgkKejtca0LAn7d) | `JQOHwpoMSi1YHgkKejtca0LAn7d` |
+| [模块专家 Agent 任务书 — 07 Agent Collaboration Center](https://my.feishu.cn/wiki/PObMwSGUeiiSiEkHqBjcPPdxnhf) | `PObMwSGUeiiSiEkHqBjcPPdxnhf` |
+| [模块专家 Agent 任务书 — 08 Workspace & Git](https://my.feishu.cn/wiki/AVqiwgALViAicIkGKlAcBoKxn9f) | `AVqiwgALViAicIkGKlAcBoKxn9f` |
+| [模块专家 Agent 任务书 — 09 Code Review & Quality Governance](https://my.feishu.cn/wiki/QhmuwZDteia3w2kwhZVcL2sQnbc) | `QhmuwZDteia3w2kwhZVcL2sQnbc` |
+| [模块专家 Agent 任务书 — 10 Knowledge Center](https://my.feishu.cn/wiki/FkZowNCVAi4GxNk9ovUcS2ranNc) | `FkZowNCVAi4GxNk9ovUcS2ranNc` |
+| [模块专家 Agent 任务书 — 11 System Settings](https://my.feishu.cn/wiki/MLLswJnBzijCwEkGlG1cWQuHnVf) | `MLLswJnBzijCwEkGlG1cWQuHnVf` |
+
+### 04 技术与审查基线（Technical & Audit Baselines）
+
+目录节点：[04 技术与审查基线（Technical & Audit Baselines）](https://my.feishu.cn/wiki/PJzawvKk6iEz3vkkgi4cVqa2nZe) | `PJzawvKk6iEz3vkkgi4cVqa2nZe`
+
+| 子文档 | node_token |
+|---|---|
+| [Maestro 技术方案与整体架构设计](https://my.feishu.cn/wiki/Cic7wVe4limbD3ki6UDccNFpn7d) | `Cic7wVe4limbD3ki6UDccNFpn7d` |
+| [Maestro Architecture Decision Records（ADR）v2.0](https://my.feishu.cn/wiki/GOFBw3HZSie8oNkCR0RcwHJVnab) | `GOFBw3HZSie8oNkCR0RcwHJVnab` |
+| [Maestro × Orca P0 源码审查与 POC 报告](https://my.feishu.cn/wiki/VKQvwlqQ3ikhy2kQCHpc4VQYnXF) | `VKQvwlqQ3ikhy2kQCHpc4VQYnXF` |
+| [Maestro × Orca 源码复用审查清单](https://my.feishu.cn/wiki/Dk0BwFVLEiYdkok68YvceLx5n9V) | `Dk0BwFVLEiYdkok68YvceLx5n9V` |
+
+旧平铺 5 篇已删除；其中技术方案 v2.0、ADR v2.0、P0 审查与 POC 报告、源码复用审查清单内容已迁入 `04 技术与审查基线`，旧 PRD v1.0 由新体系替代。
+
+按用户 2027-01-01 明确要求，`docs/Maestro_PRD_System_v1.0/` 在 Git 仓库保留完整副本（含 `source_baselines/` 原始输入材料，后者不同步到知识库），作为本次基线提交与审阅追溯；已同步的正文以知识库为唯一维护源。
+
+本地 `docs/` 现含 `Maestro_PRD_System_v1.0/`（Git 基线副本）及 3 个未同步的非 Markdown 附件：`maestro_workbench_prototype_v2.html`、`maestro_orca_p0_poc_bundle.zip`、`p0-poc-results.txt`。
 
 ## 工具与身份
 
@@ -83,4 +143,5 @@ lark-cli docs +update --doc "https://my.feishu.cn/wiki/<node_token>" \
 ## 约束
 
 - 已同步到知识库的文档不再在本地保留副本；本地 `docs/` 不再作为文档的事实源。
+- 例外（2027-01-01 用户明确决定）：`docs/Maestro_PRD_System_v1.0/` 作为 Git 基线提交与审阅追溯副本保留在本地和远端仓库；其中已同步到知识库的正文仅以知识库为唯一维护源，`source_baselines/` 仅留仓库不同步。
 - 本规则自身（`.rules/feishu-wiki-sync.md`）仅保存在本地仓库，不同步到知识库。
