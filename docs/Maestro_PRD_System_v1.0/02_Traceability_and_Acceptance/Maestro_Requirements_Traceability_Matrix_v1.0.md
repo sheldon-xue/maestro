@@ -61,20 +61,20 @@
 
 | 模块 | 继承 §4.1 唯一（P0/P1） | 现行 §4.2（P0/P1） | G0.3 新增/改名（P0/P1） | 全量唯一 ID | 权威对象族 |
 |---|---|---|---|---|---|
-| 01 | 0（0/0） | 12（10/2） | 11（8/3） | **23** | O-77～O-78 |
+| 01 | 0（0/0） | 10（8/2） | 11（8/3） | **21** | O-77～O-78 |
 | 02 | 25（24/1） | 10（8/2） | 12（12/0） | **47** | O-10～O-14 |
 | 03 | 23（19/4） | 10（7/3） | 9（9/0） | **42** | O-01～O-09 |
 | 04 | 22（19/3） | 10（8/2） | 10（8/2） | **42** | O-15～O-21 |
 | 05 | 21（19/2） | 10（8/2） | 10（9/1） | **41** | O-22～O-27 |
 | 06 | 32（30/2） | 12（11/1） | 8（8/0） | **52** | O-28～O-35（含迁入 WFR） |
 | 07 | 26（25/1） | 10（8/2） | 11（11/0） | **47** | O-36～O-43 |
-| 08 | 10（9/1） | 10（9/1） | 22（22/0） | **42** | O-44～O-50 |
+| 08 | 20（19/1） | 10（9/1） | 22（22/0） | **52** | O-44～O-50 |
 | 09 | 18（16/2） | 10（9/1） | 8（8/0） | **36** | O-51～O-62 |
-| 10 | 5（3/2） | 10（5/5） | 5（5/0） | **20** | O-63～O-69（ART-008 迁入） |
+| 10 | 5（3/2） | 10（5/5） | 5（2/3） | **20** | O-63～O-69（ART-008 迁入） |
 | 11 | 7（6/1） | 10（9/1） | 6（6/0） | **23** | O-70～O-76 |
-| **合计** | **189（170/19）** | **114（92/22）** | **112（106/6）** | **415** | O-01～O-78 |
+| **合计** | **199（180/19）** | **112（90/22）** | **112（106/6）** | **423** | O-01～O-78 |
 
-> 核对：基线 `199 唯一继承 + 112 现行新增 = 311 唯一`（`g0_1/g0_2` 与 L1 §4.1/§4.2 逐行核对）；G0.3 收敛新增/改名 112（P0 103 / P1 9），全量 **423 唯一**（P0 373 / P1 50）。其中 02/08 `GIT-001..010` 重复仅计一次（权威归 08 `WS-GIT-001..010`），`ART-008` 权威归 10 `KN-REQ-007`。
+> 核对：基线 `199 唯一继承 + 112 现行新增 = 311 唯一`（`g0_1/g0_2` 与 L1 §4.1/§4.2 逐行核对）；G0.3 收敛新增/改名 112（P0 103 / P1 9），全量 **423 唯一**（P0 373 / P1 50）。其中 02/08 `GIT-001..010` 重复仅计一次（权威归 08 `WS-GIT-001..010`），`ART-008` 权威归 10 `KN-REQ-007`。2027-01-02 数据核对修正：§3.1 分模块计数已按 §3.2 逐表登记对齐（01 现行 10、08 继承 20、10 G0.3 为 5（2/3）），三列合计 199 + 112 + 112 = 423 = P0 373 + P1 50。
 
 ### 3.2 逐模块全量 ID 登记表（423 条，含处置与证据状态）
 
@@ -707,16 +707,16 @@
 | `GATE-002` | 保留 | I6 | E2E-09、E2E-10 | 真实客户端逐收件人 Delivery/Ack/重试/去重 + Handoff 结构化包与禁止 Transcript 复制 + 阻塞 Gate 与 append-only ApprovalRecord + 普通文本拒绝改状态 | NOT_TESTED / BLOCKED |
 | `GATE-003` | 保留 | I6 | E2E-09、E2E-10 | 真实客户端逐收件人 Delivery/Ack/重试/去重 + Handoff 结构化包与禁止 Transcript 复制 + 阻塞 Gate 与 append-only ApprovalRecord + 普通文本拒绝改状态 | NOT_TESTED / BLOCKED |
 | `GATE-004` | 保留 | I6 | E2E-09、E2E-10 | 真实客户端逐收件人 Delivery/Ack/重试/去重 + Handoff 结构化包与禁止 Transcript 复制 + 阻塞 Gate 与 append-only ApprovalRecord + 普通文本拒绝改状态 | NOT_TESTED / BLOCKED |
-| `GIT-001` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-002` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-003` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-004` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-005` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-006` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-007` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-008` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-009` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `GIT-010` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
+| `GIT-001` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-002` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-003` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-004` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-005` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-006` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-007` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-008` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-009` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
+| `GIT-010` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
 | `HOF-001` | 保留 | I6 | E2E-09、E2E-10 | 真实客户端逐收件人 Delivery/Ack/重试/去重 + Handoff 结构化包与禁止 Transcript 复制 + 阻塞 Gate 与 append-only ApprovalRecord + 普通文本拒绝改状态 | NOT_TESTED / BLOCKED |
 | `HOF-002` | 保留 | I6 | E2E-09、E2E-10 | 真实客户端逐收件人 Delivery/Ack/重试/去重 + Handoff 结构化包与禁止 Transcript 复制 + 阻塞 Gate 与 append-only ApprovalRecord + 普通文本拒绝改状态 | NOT_TESTED / BLOCKED |
 | `HOF-003` | 历史别名（不重复验收） → `COL-REQ-006` | I6 | E2E-09、E2E-10 | 真实客户端逐收件人 Delivery/Ack/重试/去重 + Handoff 结构化包与禁止 Transcript 复制 + 阻塞 Gate 与 append-only ApprovalRecord + 普通文本拒绝改状态 | 历史别名（不重复验收） |
@@ -766,12 +766,12 @@
 | `ORG-REQ-013` | 新增 PROPOSED / NOT_FROZEN | I2 | E2E-02、E2E-03、E2E-04 | 真实客户端创建 Role/Employee/Team → 数据库 Schema/API 无永久 CLI/Team/Session 外键 + 发布 v2 后 W1 快照仍 v1 + 资格匹配/停用生效 | BLOCKED / NOT_TESTED |
 | `ORG-REQ-014` | 新增 PROPOSED / NOT_FROZEN | I2 | E2E-02、E2E-03、E2E-04 | 真实客户端创建 Role/Employee/Team → 数据库 Schema/API 无永久 CLI/Team/Session 外键 + 发布 v2 后 W1 快照仍 v1 + 资格匹配/停用生效 | BLOCKED / NOT_TESTED |
 | `PROJ-001` | 保留 | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `PROJ-002` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
+| `PROJ-002` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
 | `PROJ-003` | 保留 | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
 | `PROJ-004` | 保留 | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `PROJ-005` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
+| `PROJ-005` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
 | `PROJ-006` | 保留 | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
-| `PROJ-007` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
+| `PROJ-007` | 历史别名（不重复验收） | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | 历史别名（不重复验收） |
 | `PROJ-008` | 保留 | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
 | `PROJ-009` | 保留 | I3/I7/I8（I12） | E2E-08、E2E-13、E2E-14 | 真实桌面客户端 + 真实远端 Git（非本地 bare remote POC）：双 Clone 同时 Claim、远端 main 状态文件推送、失败方零分支、每 Attempt 独立 Worktree、合并→Completed 推送→清理顺序与 `cleanup-pending` 恢复 | NOT_TESTED（Contract-POC 仅策略契约验证 PASS） |
 | `QG-REQ-001` | 保留 | I7 | E2E-15、E2E-16 | 真实 Diff/Commit SHA 锚定 + Test Run 经 06 Assignment 执行的报告与脱敏日志 + 旧 SHA PASS 失效 + Defect→Rework→新 SHA 复测 + 三态独立与 Waive 审计 | BLOCKED / NOT_TESTED |
@@ -920,14 +920,14 @@
 | `WF-007` | 保留 | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
 | `WF-008` | 保留 | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
 | `WF-009` | 保留 | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-001` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-002` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-003` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-004` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-005` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-006` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-007` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
-| `WF-REQ-008` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
+| `WF-REQ-001` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-002` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-003` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-004` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-005` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-006` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-007` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
+| `WF-REQ-008` | 历史别名（不重复验收） | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | 历史别名（不重复验收） |
 | `WF-REQ-011` | 新增 PROPOSED / NOT_FROZEN | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
 | `WF-REQ-012` | 新增 PROPOSED / NOT_FROZEN | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
 | `WF-REQ-013` | 新增 PROPOSED / NOT_FROZEN | I4 | E2E-03、E2E-04、E2E-11 | 真实客户端 7 类节点契约与发布校验 + 导出模板 JSON 无 `teamId/employeeId/cliId` + 环/不可达/契约失配拒绝码与高亮 + v1/v2 版本哈希 | NOT_TESTED |
@@ -1035,8 +1035,8 @@
 
 | 证据状态 | 条目数（P0 373） | 说明 |
 |---|---:|---|
-| `NOT_TESTED / BLOCKED`（含原型 `UNSUPPORTED` 与 Contract-POC 策略契约验证） | 334 | 均须按 `E2E:7` 真实取证；**PASS = 0** |
-| 历史别名（不重复验收，已由承接 ID 举证） | 39 | `GIT-*`、`WFR-*`、`WORK-020/023`、`RT-REQ-001–008/010`、`WF-REQ-001–009`、`ORG-REQ-*`、`KNW-004/005` 等 |
+| `NOT_TESTED / BLOCKED`（含原型 `UNSUPPORTED` 与 Contract-POC 策略契约验证） | 313 | 均须按 `E2E:7` 真实取证；**PASS = 0** |
+| 历史别名（不重复验收，已由承接 ID 举证） | 60 | 按 §5.2 处置列口径（373 = 313 有效 + 60 别名）；`GIT-*`、`WFR-*`、`WORK-020/023`、`RT-REQ-001–008/010`、`WF-REQ-001–009`、`ORG-REQ-*`、`KNW-004/005` 等 |
 | **`PASS`** | **0** | 无任何真实桌面/后端/CLI/远端实测证据包 |
 
 ---

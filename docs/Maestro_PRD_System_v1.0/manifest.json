@@ -13,6 +13,18 @@
     "go_scope": "有条件 GO，仅允许进入 I0；不得宣布完全冻结或放行 I1–I8 标 PASS",
     "xdr_23_performance_values": "NOT_FROZEN"
   },
+  "roadmap": {
+    "confirmed_date": "2027-01-02",
+    "milestones": "05_Roadmap_and_Milestones/Maestro_Project_Milestones_v1.0.md",
+    "iterations": "05_Roadmap_and_Milestones/Maestro_Iteration_Roadmap_v1.0.md",
+    "milestone_ids": ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"],
+    "iteration_ids": ["I0", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9", "I10", "I11", "I12"],
+    "mvp_scope": "I0–I8（仅 I8 完成并通过 G4 后认定 MVP）",
+    "m0_status": "ACHIEVED（文本层）",
+    "i0_definition": "从零建立实现基线（仓库无既有源码）",
+    "timebox_basis": "相对周 T0+Wn，T0 待确认；时间盒为上限，M1 结束按实测校准",
+    "product_capability_pass": 0
+  },
   "modules": [
     {
       "id": "01",
@@ -103,6 +115,8 @@
     "04_Global_Specs/Global_Field_Dictionary_v1.0.md",
     "04_Global_Specs/Global_State_Machines_v1.0.md",
     "04_Global_Specs/Global_Permission_Matrix_v1.0.md",
-    "04_Global_Specs/Global_Performance_Metrics_v1.0.md"
+    "04_Global_Specs/Global_Performance_Metrics_v1.0.md",
+    "05_Roadmap_and_Milestones/Maestro_Project_Milestones_v1.0.md",
+    "05_Roadmap_and_Milestones/Maestro_Iteration_Roadmap_v1.0.md"
   ]
 }
