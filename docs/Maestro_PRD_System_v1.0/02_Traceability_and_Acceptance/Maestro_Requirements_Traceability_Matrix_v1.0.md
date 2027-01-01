@@ -614,7 +614,7 @@
 
 > **证据形态口径**：下表「真实证据包形态」取 `g0_2/Updated_Traceability_Matrix.md §4.2:87–99` 的逐模块形态；「E2E 场景」取 `g0_2 §4.3:101–124` 的 ID 族覆盖表与 `g0_1 Traceability_Changes_01–11` 的显式引用，均仅使用现有 `E2E-01～E2E-20`；逐用例可执行步骤以 `g0_1 Review_01..11` 逐 P0 用例表为准（11 份 `XX-AT-01–10` 模板伪验收全部废弃，`Decision_Record:73`）。
 
-### 5.2 逐 P0 映射总表
+#### 5.2.1 逐 P0 映射总表（1/2）
 
 | P0 需求 ID | 处置 / 承接 | 迭代 | E2E 场景 | 真实客户端 / 后端 / CLI / 远端证据包形态 | 证据状态 |
 |---|---|---|---|---|---|
@@ -804,6 +804,11 @@
 | `ROLE-002` | 保留 | I2 | E2E-02、E2E-03、E2E-04 | 真实客户端创建 Role/Employee/Team → 数据库 Schema/API 无永久 CLI/Team/Session 外键 + 发布 v2 后 W1 快照仍 v1 + 资格匹配/停用生效 | BLOCKED / NOT_TESTED |
 | `ROLE-003` | 保留 | I2 | E2E-02、E2E-03、E2E-04 | 真实客户端创建 Role/Employee/Team → 数据库 Schema/API 无永久 CLI/Team/Session 外键 + 发布 v2 后 W1 快照仍 v1 + 资格匹配/停用生效 | BLOCKED / NOT_TESTED |
 | `ROLE-004` | 保留 | I2 | E2E-02、E2E-03、E2E-04 | 真实客户端创建 Role/Employee/Team → 数据库 Schema/API 无永久 CLI/Team/Session 外键 + 发布 v2 后 W1 快照仍 v1 + 资格匹配/停用生效 | BLOCKED / NOT_TESTED |
+
+#### 5.2.2 逐 P0 映射总表（2/2）
+
+| P0 需求 ID | 处置 / 承接 | 迭代 | E2E 场景 | 真实客户端 / 后端 / CLI / 远端证据包形态 | 证据状态 |
+|---|---|---|---|---|---|
 | `RT-REQ-001` | 历史别名（不重复验收） → `DISC/RUN/ADP + RT-REQ-011… | I0/I2/I5 | E2E-01、E2E-05、E2E-06、E2E-07、E2E-19 | 真实本机 CLI 安装与损坏二进制夹具 + `ScanID`/`Discovery Record`/`Capability Snapshot`/`Verification Evidence` ID + `Host×OS×版本×Adapter` 实测证据哈希 | 历史别名（不重复验收） |
 | `RT-REQ-002` | 历史别名（不重复验收） → `DISC/RUN/ADP + RT-REQ-011… | I0/I2/I5 | E2E-01、E2E-05、E2E-06、E2E-07、E2E-19 | 真实本机 CLI 安装与损坏二进制夹具 + `ScanID`/`Discovery Record`/`Capability Snapshot`/`Verification Evidence` ID + `Host×OS×版本×Adapter` 实测证据哈希 | 历史别名（不重复验收） |
 | `RT-REQ-003` | 历史别名（不重复验收） → `DISC/RUN/ADP + RT-REQ-011… | I0/I2/I5 | E2E-01、E2E-05、E2E-06、E2E-07、E2E-19 | 真实本机 CLI 安装与损坏二进制夹具 + `ScanID`/`Discovery Record`/`Capability Snapshot`/`Verification Evidence` ID + `Host×OS×版本×Adapter` 实测证据哈希 | 历史别名（不重复验收） |
