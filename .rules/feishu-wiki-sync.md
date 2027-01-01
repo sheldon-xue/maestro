@@ -7,7 +7,7 @@
   - `docs/` 不再保留已同步到知识库的本地 Markdown；需要起草时可在本地（或临时目录）写草稿，同步到知识库后即删除本地草稿。
   - 新增、修改、重命名、删除都在知识库进行，并在下方「文档清单」登记。
 
-## 文档清单（2027-01-01 重建为分层目录结构，G0.3 裁决后同步更新）
+## 文档清单（2027-01-01 重建为分层目录结构，G0.3 裁决后同步更新；2027-01-02 新增 06 里程碑与迭代路线）
 
 - 知识库入口（父节点）：[Maestro — AI Software Organization](https://my.feishu.cn/wiki/H7CPwyUTLiVER2k7fgQcZwTinfe)
   - node_token（父节点）：`H7CPwyUTLiVER2k7fgQcZwTinfe`
@@ -97,6 +97,17 @@
 | [Maestro 统一状态枚举与转换表 v1.0](https://my.feishu.cn/wiki/TKLvwCX4ni0n90kEQrFc4WTJn4e) | `TKLvwCX4ni0n90kEQrFc4WTJn4e` |
 | [Maestro 角色×范围×动作权限矩阵 v1.0](https://my.feishu.cn/wiki/UYVmwnAlEikGc7kBBqZcQsxJnmN) | `UYVmwnAlEikGc7kBBqZcQsxJnmN` |
 | [Maestro 全局性能指标口径表 v1.0](https://my.feishu.cn/wiki/GVU4wBXWMi6d10k3U9Hc3AlFn6c) | `GVU4wBXWMi6d10k3U9Hc3AlFn6c` |
+
+### 06 里程碑与迭代路线（Roadmap & Milestones）
+
+目录节点：[06 里程碑与迭代路线（Roadmap & Milestones）](https://my.feishu.cn/wiki/BnkNwhrzSigsckkTDGVcu6Y3n8e) | `BnkNwhrzSigsckkTDGVcu6Y3n8e`
+
+| 子文档 | node_token |
+|---|---|
+| [Maestro 项目里程碑基线 v1.0（M0–M8 · 门禁与退出判据）](https://my.feishu.cn/wiki/MMNAwOfRWik7DGkNjZ0cqn8hnft) | `MMNAwOfRWik7DGkNjZ0cqn8hnft` |
+| [Maestro 迭代路线图 v1.0（I0–I12 · 范围/依赖/交付/时间盒）](https://my.feishu.cn/wiki/Az8ywdNfeiE9etk9Babcalwfn3d) | `Az8ywdNfeiE9etk9Babcalwfn3d` |
+
+2027-01-02 同步：新建 `06 里程碑与迭代路线` 分组（node_token `BnkNwhrzSigsckkTDGVcu6Y3n8e`，obj_token `LL4bdmdtcocqeDx9aUBcSxuNnyd`）并同步 2 篇（来源 `docs/Maestro_PRD_System_v1.0/05_Roadmap_and_Milestones/`，剥离一级标题后以 Docx 标题承载，表格 13 张 / 24 张，回读无 warnings、标题与表格行数一致）。同批更新：总览文档（`XuwrwR4zfi0aHgk7WCAc6GS2ngf`）overwrite 为新版 README；线上追踪矩阵两篇（`COvnwxbSLiCM3yks5AOckHABnRb` / `CF3ywT02EiVsNJkSPtlcv7ngnmd`）按 2027-01-02 统计修正 overwrite 成功（§3.1 分模块计数对齐 423，§7.1 有效验收 313 + 历史别名 60，60 行别名状态列归一，表格行数 511 / 404 与本地一致；第 1 篇首次 overwrite 客户端报 timeout 但服务端已完成，回读确认完整）。父节点下现为 1 篇总览 + 7 个分组目录 + 41 篇子文档。
 
 旧平铺 5 篇已删除；其中技术方案 v2.0、ADR v2.0、P0 审查与 POC 报告、源码复用审查清单内容已迁入 `04 技术与审查基线`，旧 PRD v1.0 由新体系替代。
 
