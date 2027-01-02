@@ -61,3 +61,9 @@
 ## 5. 结论
 
 文本层基线已落地并通过负向测试；运行层以 CI 双平台（Windows 本机 + CI matrix）结果为准。字段级冻结遗留项移交 I0-07。
+
+## 6. 环境边界（CI 修复记录，2027-01-02）
+
+- 首轮 CI：windows-latest 失败于测试套件——GitHub Actions Windows runner 以管理员运行（runneradmin），PostgreSQL initdb 拒绝管理员权限执行；macos-latest 绿。
+- 修复：动态负向测试在管理员环境**显式 SKIPPED**（不静默，console.warn 说明）；新增静态结构测试 `schema-static.spec.ts`（解析 SQL 文本：22 表齐全、逐表禁止列零命中、快照列唯一落点、provider binding 回指方向唯一），任何环境可跑。
+- 证据口径：SCHEMA-BAN 断言 = 静态测试（双平台 CI 全环境）+ 动态测试（Windows 本机非管理员 13 用例实测全绿 + mac CI 实测）。生产库迁移执行仍 NOT_TESTED（I0-06 dev-up 验证）。

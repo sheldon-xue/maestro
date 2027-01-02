@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import EmbeddedPostgres from "embedded-postgres";
 import * as fs from "node:fs";
 import * as os from "node:os";
@@ -7,15 +8,34 @@ import type { Client } from "pg";
 
 import { DOMAIN_SCHEMA_SQL } from "./domain-schema.sql";
 
-// I0-05 SCHEMA-BAN-01～06 负向测试：
+// I0-05 SCHEMA-BAN-01～06 负向测试（动态，真实 embedded-postgres）：
 // 1) 17 实体 + 支撑表全部建成；
 // 2) 禁止列在 information_schema 中不存在；
 // 3) 违例 INSERT（携带禁止字段）必须以 42703 (undefined column) 失败；
 // 4) 合法路径（Team Member 归属、Assignment 快照、Provider Binding 追加、
 //    事件 envelope roundtrip）正常工作。
+//
+// 环境边界：PostgreSQL initdb 拒绝以管理员权限执行（如 GitHub Actions
+// windows-latest 的 runneradmin）。该环境下本套件显式 SKIPPED，禁令断言由
+// schema-static.spec.ts（静态结构测试，任何环境可跑）与 Windows 本机非管理员
+// 实测 + mac CI 实证共同承载，证据状态如实标注，不静默降级为 PASS。
+function isWindowsAdmin(): boolean {
+  if (process.platform !== "win32") return false;
+  // net session 仅管理员可成功执行
+  const r = spawnSync("net.exe", ["session"], { stdio: "ignore" });
+  return r.status === 0;
+}
+
+const SKIP_LIVE_PG = isWindowsAdmin();
+if (SKIP_LIVE_PG) {
+  console.warn(
+    "[schema-bans] live embedded-postgres suite SKIPPED: running with Windows admin privileges (initdb refuses). Static structure tests still enforce SCHEMA-BAN assertions.",
+  );
+}
+
 const PORT = 55432;
 
-describe("I0-05 domain schema baseline (SCHEMA-BAN-01~06)", () => {
+describe.skipIf(SKIP_LIVE_PG)("I0-05 domain schema baseline (SCHEMA-BAN-01~06)", () => {
   let pg: InstanceType<typeof EmbeddedPostgres>;
   let client: Client;
   let dataDir: string;
