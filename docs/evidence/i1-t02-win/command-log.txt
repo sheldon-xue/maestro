@@ -1,0 +1,100 @@
+I1-T02 Windows 半轮 command log
+日期：2027-01-02
+机器：Windows 10.0.26300.10251 / Microsoft Edge 159.0.4402.78 / node v22.23.4 / pnpm 12.26.0
+
+==================================================
+$ cd D:/WWW/maestro && git status --short && git log --oneline -3 && git branch --show-current
+(输出)
+65aa557 Merge pull request #16 from sheldon-xue/feat/i1-t01-ui-baseline
+67b86fa feat(workbench): I1-T01 前端工程与 UI 基线——antd 分区骨架 + 原型交互对照清单
+72ef859 Merge pull request #15 from sheldon-xue/docs/i0-g1-sign
+main
+（工作树干净）
+
+==================================================
+$ git pull origin main
+(输出)
+Updating 65aa557..c3830dd
+Fast-forward
+ apps/desktop/src/App.tsx                     | 138 +++++++++++++-----
+ apps/desktop/src/app-meta.test.ts            |   2 +-
+ apps/desktop/src/app-meta.ts                 |   2 +-
+ apps/desktop/src/layout/Inspector.tsx        |   6 +-
+ apps/desktop/src/layout/WorkspaceTree.tsx    | 144 +++++++++----------
+ apps/desktop/src/navigation/routes.ts        | 198 +++++++++++++++++++++++++++
+ docs/evidence/i1-t02-mac/route-knowledge.png | Bin 0 -> 108756 bytes
+ docs/evidence/i1-t02-mac/route-org.png       | Bin 0 -> 108726 bytes
+ docs/evidence/i1-t02-mac/route-quality.png   | Bin 0 -> 126915 bytes
+ docs/evidence/i1-t02-mac/route-settings.png  | Bin 0 -> 100244 bytes
+ docs/evidence/i1-t02-mac/route-work.png      | Bin 0 -> 125557 bytes
+ docs/evidence/i1-t02-mac/route-workbench.png | Bin 0 -> 143872 bytes
+ docs/evidence/i1-t02-mac/route-workflows.png | Bin 0 -> 126764 bytes
+ docs/reviews/i1-t02-nav-linkage-matrix.md    |  33 +++++
+ 14 files changed, 399 insertions(+), 124 deletions(-)
+ create mode 100644 apps/desktop/src/navigation/routes.ts
+ create mode 100644 docs/evidence/i1-t02-mac/route-knowledge.png
+ create mode 100644 docs/evidence/i1-t02-mac/route-org.png
+ create mode 100644 docs/evidence/i1-t02-mac/route-quality.png
+ create mode 100644 docs/evidence/i1-t02-mac/route-settings.png
+ create mode 100644 docs/evidence/i1-t02-mac/route-work.png
+ create mode 100644 docs/evidence/i1-t02-mac/route-workbench.png
+ create mode 100644 docs/evidence/i1-t02-mac/route-workflows.png
+ create mode 100644 docs/reviews/i1-t02-nav-linkage-matrix.md
+c3830dd Merge pull request #17 from sheldon-xue/feat/i1-t02-routes
+7969524 feat(workbench): I1-T02 7 导航路由 + Workspace Tree 联动 + 导航联动矩阵
+65aa557 Merge pull request #16 from sheldon-xue/feat/i1-t01-ui-baseline
+
+==================================================
+$ git checkout -b feat/i1-t02-win-half
+(输出)
+Switched to a new branch 'feat/i1-t02-win-half'
+
+==================================================
+$ pnpm --filter @maestro/desktop build
+(输出)
+$ tsc --noEmit -p tsconfig.json && vite build
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1440 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:   0.24 kB
+dist/assets/index-CqDrME1w.js  809.08 kB │ gzip: 257.70 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit via build.chunkSizeWarningLimit.
+✓ built in 8.87s
+BUILD_RC=0
+
+==================================================
+$ pnpm --filter @maestro/desktop exec vite preview --port 4173 --strictPort
+(后台运行；启动后探活)
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/
+200 OK
+
+==================================================
+$ "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --version
+Microsoft Edge 159.0.4402.78
+
+==================================================
+# 7 入口截图（无头；headless 输出无 stdout，仅产生文件）
+$ for k in workbench work org workflows knowledge quality settings; do
+    msedge --headless=new --disable-gpu --window-size=1440,900 --hide-scrollbars \
+      --screenshot="evidence_tmp/route_$k.png" \
+      "http://localhost:4173/?route=$k"
+  done
+(输出)
+-rw-r--r-- 1 xuesh 197121  81644 route_knowledge.png
+-rw-r--r-- 1 xuesh 197121  80892 route_org.png
+-rw-r--r-- 1 xuesh 197121  91559 route_quality.png
+-rw-r--r-- 1 xuesh 197121  75130 route_settings.png
+-rw-r--r-- 1 xuesh 197121  90882 route_work.png
+-rw-r--r-- 1 xuesh 197121 103377 route_workbench.png
+-rw-r--r-- 1 xuesh 197121  91384 route_workflows.png
+（7/7 文件均 >20KB）
+
+==================================================
+$ cmd /c ver
+Microsoft Windows [Version 10.0.26300.10251]
