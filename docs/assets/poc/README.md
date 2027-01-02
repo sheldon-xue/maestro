@@ -36,3 +36,7 @@ bash scripts/git-worktree-claim-poc.sh
 - Execution Attempt fencing and Maestro/Provider Session ID separation.
 - Runtime Part dependency topological ordering and cycle detection.
 - Git main-branch concurrent task claim, Worktree creation only after claim sync, feature commit/merge, completion sync and cleanup.
+
+## Boundary (binding)
+
+These harnesses are **strategy-contract POC only** (5 groups / 18 checks, Linux x86_64, 2026-12-30): they do not compile or integrate upstream Orca source, do not create a real PTY or desktop-client E2E evidence, and must not be read as product-capability `PASS`. The binding scope statement is maintained in `docs/reviews/i0-09-contract-poc-boundary.md`; the `E2E:7` evidence template is in `docs/evidence/README.md` and the capability ledger in `docs/ledgers/capability-status-ledger.md`.
