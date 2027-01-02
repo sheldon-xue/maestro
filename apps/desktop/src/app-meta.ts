@@ -1,2 +1,2 @@
 export const APP_NAME = "Maestro Workbench";
-export const APP_STAGE = "I1-T02 routes + tree";
+export const APP_STAGE = "I1-T03 panes + tabs";
