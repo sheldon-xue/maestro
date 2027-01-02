@@ -1,0 +1,67 @@
+# I1-T05 macOS half-round command log
+# Date: 2027-01-03 (local), worktree: /tmp/wt-i1-t05-mac
+# Branch: docs/i1-t05-mac-evidence, base main: 39ba1fc9ce503ddf86f070cf1ce21d6f5c031162
+# Fix commit on branch: 383999e0b58a91fb53b30ae363d70eae668aa5a3
+# OS: macOS 26.6.2 (25G83) x86_64, user: xuesh
+# Node: v22.23.4, pnpm: 12.26.0, Chrome: 159.0.8154.113 (HeadlessChrome/159.0.0.0)
+
+$ git log -2 --oneline
+383999e fix(i1-t05): 命令面板关闭后重置查询词（对齐原型 closeModal 清空 overlay）
+39ba1fc Merge pull request #30 from sheldon-xue/docs/i0-08-t04-backfill
+
+$ pnpm install --frozen-lockfile --registry=https://registry.npmjs.org
+Done in 2.7s using pnpm v12.26.0 (lockfile unchanged)
+
+$ pnpm --filter @maestro/desktop build
+✓ built in 3.82s (after fix 383999e)
+
+$ (cd apps/desktop && pnpm exec vite preview --port 4174 --strictPort --host localhost)
+VITE v7 preview -> http://localhost:4174/ (HTTP 200)
+
+$ (headless Chrome) --headless=new --no-sandbox --remote-debugging-port=9223 --user-data-dir=/tmp/chrome-i1-t05-mac --window-size=1440,900 about:blank
+Browser: Chrome/159.0.8154.113
+
+$ node /tmp/i1-t05-mac-cdp.mjs /tmp/i1-t05-mac-capture 'http://localhost:4174/?route=workbench'
+step0 initial: {"url":"http://localhost:4174/?route=workbench","modalPresent":false,"modalVisible":false,"modalClass":null,"wrapDisplay":null,"inputValue":null,"inputPlaceholder":null,"optionCount":0,"options":[],"activeTag":"BODY","footerVisible":false}
+screenshot 01-closed-default.png (149392 bytes)
+step1 after Meta+K: {"url":"http://localhost:4174/?route=workbench","modalPresent":true,"modalVisible":true,"modalClass":"ant-modal css-mncuj7","wrapDisplay":"block","inputValue":"","inputPlaceholder":"搜索工作项、员工、项目，或输入命令…","optionCount":7,"options":["▸前往工作台","▸前往工作中心","▸前往AI 组织","▸前往工作流","▸前往知识中心","▸前往质量治理","▸前往设置"],"activeTag":"DIV","footerVisible":true}
+screenshot 02-cmdk-open.png (150048 bytes)
+step2 after typing "work": {"url":"http://localhost:4174/?route=workbench","modalPresent":true,"modalVisible":true,"modalClass":"ant-modal css-mncuj7","wrapDisplay":"block","inputValue":"work","inputPlaceholder":"搜索工作项、员工、项目，或输入命令…","optionCount":3,"options":["▸前往工作台","▸前往工作中心","▸前往工作流"],"activeTag":"INPUT","footerVisible":true}
+screenshot 03-filter-work.png (140284 bytes)
+step3 after Escape: {"url":"http://localhost:4174/?route=workbench","modalPresent":true,"modalVisible":false,"modalClass":"ant-modal css-mncuj7","wrapDisplay":"none","inputValue":"work","inputPlaceholder":"搜索工作项、员工、项目，或输入命令…","optionCount":3,"options":["▸前往工作台","▸前往工作中心","▸前往工作流"],"activeTag":"BODY","footerVisible":false}; synthetic Esc consumed=false
+screenshot 04-esc-closed.png (149392 bytes)
+step4 reopened: {"url":"http://localhost:4174/?route=workbench","modalPresent":true,"modalVisible":true,"modalClass":"ant-modal css-mncuj7","wrapDisplay":"block","inputValue":"","inputPlaceholder":"搜索工作项、员工、项目，或输入命令…","optionCount":7,"options":["▸前往工作台","▸前往工作中心","▸前往AI 组织","▸前往工作流","▸前往知识中心","▸前往质量治理","▸前往设置"],"activeTag":"DIV","footerVisible":true}
+screenshot 05-reopened-reset.png (150048 bytes)
+appbar search button: {"x":945.40625,"y":36.5,"label":"⌕搜索项目、工作项、员工或命令⌘ K"}
+step5 after AppBar search click: {"url":"http://localhost:4174/?route=workbench","modalPresent":true,"modalVisible":true,"modalClass":"ant-modal css-mncuj7","wrapDisplay":"block","inputValue":"","inputPlaceholder":"搜索工作项、员工、项目，或输入命令…","optionCount":7,"options":["▸前往工作台","▸前往工作中心","▸前往AI 组织","▸前往工作流","▸前往知识中心","▸前往质量治理","▸前往设置"],"activeTag":"DIV","footerVisible":true}
+screenshot 06-appbar-search-open.png (150048 bytes)
+step6 after Escape: {"url":"http://localhost:4174/?route=workbench","modalPresent":true,"modalVisible":false,"modalClass":"ant-modal css-mncuj7","wrapDisplay":"none","inputValue":"","inputPlaceholder":"搜索工作项、员工、项目，或输入命令…","optionCount":7,"options":["▸前往工作台","▸前往工作中心","▸前往AI 组织","▸前往工作流","▸前往知识中心","▸前往质量治理","▸前往设置"],"activeTag":"BUTTON","footerVisible":false}
+
+# ---- 诊断过程（如实记录，均为环境/脚本问题，非应用缺陷）----
+# D1: 首版脚本未调 Page.bringToFront / Emulation.setFocusEmulationEnabled(true) 时，Esc 后 .ant-modal 进入 ant-zoom-leave ant-zoom-leave-start 后停在 leave（wrap display 一直 block），被误读为 Esc 未生效；
+#     实测合成 Esc 的 defaultPrevented=false（门槛已复位），证明状态已关闭；加 bringToFront+focusEmulation 后 leave 300ms 内完成（wrap display:none）。
+# D2: 首版按键把 keyDown(text)+char 同时发送，输入变成 'wwoorrkk'；改为 rawKeyDown(无 text) -> char(text) -> keyUp 后输入 'work' 正确。
+# D3: 修复前实测：Esc 关闭后再次 Meta+K，inputValue 仍为 'work'、结果 3 条（原型 closeModal 清空 overlay 应重开为空输入 7 条）-> 修复 383999e。
+
+# ---- 修复后四件验证 ----
+=== git ===
+383999e fix(i1-t05): 命令面板关闭后重置查询词（对齐原型 closeModal 清空 overlay）
+39ba1fc Merge pull request #30 from sheldon-xue/docs/i0-08-t04-backfill
+=== tsc ===
+tsc_rc=0
+=== vitest ===
+ ✓ src/layout/layout-persistence-runtime.test.ts (12 tests) 18ms
+ ✓ src/shortcuts.test.ts (10 tests) 13ms
+
+ Test Files  6 passed (6)
+      Tests  69 passed (69)
+   Start at  03:20:23
+   Duration  3.45s (transform 233ms, setup 0ms, collect 3.09s, tests 71ms, environment 1ms, prepare 1.24s)
+
+=== build ===
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.78s
+=== lint ===
+$ eslint .
+lint_rc=0

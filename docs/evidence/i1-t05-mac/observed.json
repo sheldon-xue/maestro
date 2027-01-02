@@ -1,0 +1,134 @@
+{
+  "step0_initial": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": false,
+    "modalVisible": false,
+    "modalClass": null,
+    "wrapDisplay": null,
+    "inputValue": null,
+    "inputPlaceholder": null,
+    "optionCount": 0,
+    "options": [],
+    "activeTag": "BODY",
+    "footerVisible": false
+  },
+  "step1_cmdk_open": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": true,
+    "modalVisible": true,
+    "modalClass": "ant-modal css-mncuj7",
+    "wrapDisplay": "block",
+    "inputValue": "",
+    "inputPlaceholder": "搜索工作项、员工、项目，或输入命令…",
+    "optionCount": 7,
+    "options": [
+      "▸前往工作台",
+      "▸前往工作中心",
+      "▸前往AI 组织",
+      "▸前往工作流",
+      "▸前往知识中心",
+      "▸前往质量治理",
+      "▸前往设置"
+    ],
+    "activeTag": "DIV",
+    "footerVisible": true
+  },
+  "step2_filter_work": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": true,
+    "modalVisible": true,
+    "modalClass": "ant-modal css-mncuj7",
+    "wrapDisplay": "block",
+    "inputValue": "work",
+    "inputPlaceholder": "搜索工作项、员工、项目，或输入命令…",
+    "optionCount": 3,
+    "options": [
+      "▸前往工作台",
+      "▸前往工作中心",
+      "▸前往工作流"
+    ],
+    "activeTag": "INPUT",
+    "footerVisible": true
+  },
+  "step3_esc_closed": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": true,
+    "modalVisible": false,
+    "modalClass": "ant-modal css-mncuj7",
+    "wrapDisplay": "none",
+    "inputValue": "work",
+    "inputPlaceholder": "搜索工作项、员工、项目，或输入命令…",
+    "optionCount": 3,
+    "options": [
+      "▸前往工作台",
+      "▸前往工作中心",
+      "▸前往工作流"
+    ],
+    "activeTag": "BODY",
+    "footerVisible": false
+  },
+  "step3_escGateConsumedAfterClose": false,
+  "step4_reopen_reset": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": true,
+    "modalVisible": true,
+    "modalClass": "ant-modal css-mncuj7",
+    "wrapDisplay": "block",
+    "inputValue": "",
+    "inputPlaceholder": "搜索工作项、员工、项目，或输入命令…",
+    "optionCount": 7,
+    "options": [
+      "▸前往工作台",
+      "▸前往工作中心",
+      "▸前往AI 组织",
+      "▸前往工作流",
+      "▸前往知识中心",
+      "▸前往质量治理",
+      "▸前往设置"
+    ],
+    "activeTag": "DIV",
+    "footerVisible": true
+  },
+  "step5_appbar_open": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": true,
+    "modalVisible": true,
+    "modalClass": "ant-modal css-mncuj7",
+    "wrapDisplay": "block",
+    "inputValue": "",
+    "inputPlaceholder": "搜索工作项、员工、项目，或输入命令…",
+    "optionCount": 7,
+    "options": [
+      "▸前往工作台",
+      "▸前往工作中心",
+      "▸前往AI 组织",
+      "▸前往工作流",
+      "▸前往知识中心",
+      "▸前往质量治理",
+      "▸前往设置"
+    ],
+    "activeTag": "DIV",
+    "footerVisible": true
+  },
+  "step6_esc_closed_again": {
+    "url": "http://localhost:4174/?route=workbench",
+    "modalPresent": true,
+    "modalVisible": false,
+    "modalClass": "ant-modal css-mncuj7",
+    "wrapDisplay": "none",
+    "inputValue": "",
+    "inputPlaceholder": "搜索工作项、员工、项目，或输入命令…",
+    "optionCount": 7,
+    "options": [
+      "▸前往工作台",
+      "▸前往工作中心",
+      "▸前往AI 组织",
+      "▸前往工作流",
+      "▸前往知识中心",
+      "▸前往质量治理",
+      "▸前往设置"
+    ],
+    "activeTag": "BUTTON",
+    "footerVisible": false
+  }
+}
