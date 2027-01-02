@@ -1,0 +1,33 @@
+# I1-T04 mac half-round command log
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+
+$ node -v && pnpm -v
+v22.23.4
+12.26.0
+
+$ pnpm --filter @maestro/desktop exec tsc --noEmit -p tsconfig.json
+RC=0
+$ pnpm --filter @maestro/desktop test
+
+ ✓ src/app-meta.test.ts (1 test) 3ms
+ ✓ src/layout/layout-store.test.ts (12 tests) 10ms
+ ✓ src/layout/layoutStore.test.ts (14 tests) 8ms
+ ✓ src/layout/layout-persistence.test.ts (20 tests) 18ms
+ ✓ src/shortcuts.test.ts (10 tests) 14ms
+
+ Test Files  5 passed (5)
+      Tests  57 passed (57)
+   Start at  01:24:00
+   Duration  3.13s (transform 188ms, setup 0ms, collect 2.73s, tests 54ms, environment 1ms, prepare 861ms)
+
+$ pnpm --filter @maestro/desktop build
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.13s
+$ pnpm lint
+$ eslint .
+RC=0
