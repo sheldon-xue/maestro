@@ -54,11 +54,6 @@ const SCOPED_BANS: Array<[string, string[]]> = [
   ["workflow_nodes", [...UNIVERSAL_BANS, "team_id", "employee_id"]],
 ];
 
-interface TableBlock {
-  name: string;
-  body: string;
-}
-
 function extractTableBlocks(sql: string): Map<string, string> {
   const blocks = new Map<string, string>();
   const re = /CREATE TABLE (\w+)\s*\(/g;
