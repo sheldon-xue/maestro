@@ -1,13 +1,17 @@
-// Maestro Workbench 分区骨架（I1-T01 → I1-T02）
+// Maestro Workbench 分区骨架（I1-T01 → I1-T03）
 // I1-T02 新增：state 路由（7 入口全可达 + ?route= URL query 初始化）、
 // WorkspaceTree 按路由切换数据源（原型 renderTree L164-188）、Tree 选中联动 Inspector 标题、
 // 非 workbench 路由渲染占位内容页（页面内容移交后续域卡）。
+// I1-T03 新增：双 Pane + Tab 状态迁入可序列化 layout-store（splitRatio/panes/focusedPane）、
+// 「+」视图选择菜单、Tab 拖拽排序与跨面板移动（原型 dragstart/dragover/drop L298-300）、
+// 中列分隔条 pointer 拖拽分栏比例 28%~72%（原型 bindPaneResize L214）。
 // 用 antd Layout 组装分区（对应原型分区见各组件顶部注释）：
 // 1 AppBar（顶栏） 2 GlobalRail（rail 7 导航） 3 WorkspaceTree 4 双 Pane + Tab 5 Inspector 6 Bottom Dock
 // 次级分区：G0.3 横幅（原型 `.g03-banner`，静态 Alert）+ ContextBar（原型 `.contextbar`，随路由）
 // UI-FW：antd 默认主题、仅亮色；无视觉 token 定制、无全局样式覆盖。
 import { Alert, Empty, Layout, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import AppBar from "./layout/AppBar";
 import BottomDock from "./layout/BottomDock";
 import type { DockTabKey } from "./layout/BottomDock";
@@ -16,8 +20,18 @@ import GlobalRail from "./layout/GlobalRail";
 import type { RailRoute } from "./layout/GlobalRail";
 import Inspector from "./layout/Inspector";
 import Pane from "./layout/Pane";
-import type { PaneState } from "./layout/Pane";
-import { makeInitialPane } from "./layout/Pane";
+import type { PaneTabDragData } from "./layout/Pane";
+import {
+  activateTab,
+  addViewTab,
+  closeTab,
+  focusPane,
+  moveTab,
+  setMaxPane,
+  setSplitRatio,
+  useLayoutStore,
+} from "./layout/layout-store";
+import type { PaneKey } from "./layout/layout-store";
 import WorkspaceTree from "./layout/WorkspaceTree";
 import {
   ROUTE_DEFAULT_SELECTED,
@@ -28,24 +42,6 @@ import {
 } from "./navigation/routes";
 
 const { Header, Sider, Content } = Layout;
-
-/** 原型默认 Tab 集（state.panes.left / state.panes.right） */
-const INITIAL_LEFT: PaneState = makeInitialPane([
-  { id: "chat", label: "Agent Chat · 空态" },
-  { id: "board", label: "任务看板" },
-  { id: "collab", label: "投递状态 / Inbox" },
-  { id: "exec", label: "Execution Center" },
-  { id: "gate", label: "Decision Gate" },
-]);
-
-const INITIAL_RIGHT: PaneState = makeInitialPane([
-  { id: "workflow", label: "工作流画布" },
-  { id: "preflight", label: "Preflight / 能力矩阵" },
-  { id: "diff", label: "Diff Review · BLOCKED" },
-  { id: "terminal", label: "Terminal · UNSUPPORTED" },
-  { id: "knowledge", label: "知识审核发布" },
-  { id: "policy", label: "权限 / 策略设置" },
-]);
 
 /** 非 workbench 路由的占位内容页（标注路由名与「占位页」，内容移交后续域卡） */
 function RoutePlaceholder({ route }: { route: RailRoute }) {
@@ -75,6 +71,43 @@ function RoutePlaceholder({ route }: { route: RailRoute }) {
   );
 }
 
+/** 中列双 Pane 分隔条（原型 bindPaneResize L214：pointer 拖拽 + setPointerCapture，比例钳制 28%~72%） */
+function PaneSplitter({ onDragRatio }: { onDragRatio: (ratio: number) => void }) {
+  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    // 原型以 #pane-zone 包裹矩形为基准；此处分隔条父节点即双 Pane 行容器
+    const zone = e.currentTarget.parentElement;
+    if (!zone) return;
+    const rect = zone.getBoundingClientRect();
+    onDragRatio((e.clientX - rect.left) / rect.width);
+  };
+  const handlePointerUp = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="调整左右面板分栏比例"
+      style={{
+        width: 10,
+        flex: "0 0 auto",
+        cursor: "col-resize",
+        borderRadius: 4,
+        background: "rgba(5,5,5,0.10)",
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+    />
+  );
+}
+
 export default function App() {
   // state 路由：初始值来自 ?route= URL query（非法值回退 workbench，见 parseRouteParam）
   const [activeRoute, setActiveRoute] = useState<RailRoute>(() =>
@@ -84,11 +117,11 @@ export default function App() {
   const [selectedTreeKeys, setSelectedTreeKeys] = useState<string[]>(() =>
     ROUTE_DEFAULT_SELECTED[activeRoute],
   );
-  const [leftPane, setLeftPane] = useState<PaneState>(INITIAL_LEFT);
-  const [rightPane, setRightPane] = useState<PaneState>(INITIAL_RIGHT);
   const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [dockTab, setDockTab] = useState<DockTabKey>("events");
+  // I1-T03：双 Pane + Tab 状态迁入 layout-store（splitRatio / panes / focusedPane / maxPane）
+  const layout = useLayoutStore();
 
   // 路由切换：联动重置 Tree 选中为该路由默认行（原型 setRoute → renderTree active 行）
   const handleRouteChange = useCallback((route: RailRoute): void => {
@@ -118,32 +151,38 @@ export default function App() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  const handlePaneActivate = useCallback((paneKey: "left" | "right", activeKey: string): void => {
-    const setter = paneKey === "left" ? setLeftPane : setRightPane;
-    setter((prev) => ({ ...prev, activeKey }));
+  // Pane 回调全部走 layout-store 动作（激活即聚焦，原型 activate-tab L229）
+  const handlePaneActivate = useCallback((paneKey: PaneKey, activeKey: string): void => {
+    activateTab(paneKey, activeKey);
   }, []);
 
-  const handlePaneAdd = useCallback((paneKey: "left" | "right"): void => {
-    const setter = paneKey === "left" ? setLeftPane : setRightPane;
-    setter((prev) => {
-      const newId = `view-${Date.now().toString(36)}`;
-      return { activeKey: newId, tabs: [...prev.tabs, { id: newId, label: "新视图（占位）" }] };
-    });
+  const handlePaneAddView = useCallback((paneKey: PaneKey, viewId: string): void => {
+    addViewTab(paneKey, viewId);
   }, []);
 
-  const handlePaneClose = useCallback((paneKey: "left" | "right", targetKey: string): void => {
-    const setter = paneKey === "left" ? setLeftPane : setRightPane;
-    setter((prev) => {
-      if (prev.tabs.length <= 1) {
-        console.log("[pane] 每个面板至少保留一个视图");
-        return prev;
-      }
-      const idx = prev.tabs.findIndex((tab) => tab.id === targetKey);
-      const tabs = prev.tabs.filter((tab) => tab.id !== targetKey);
-      const activeKey =
-        prev.activeKey === targetKey ? tabs[Math.max(0, idx - 1)]?.id ?? tabs[0].id : prev.activeKey;
-      return { activeKey, tabs };
-    });
+  const handlePaneClose = useCallback((paneKey: PaneKey, targetKey: string): void => {
+    closeTab(paneKey, targetKey);
+  }, []);
+
+  const handleFocusPane = useCallback((paneKey: PaneKey): void => {
+    focusPane(paneKey);
+  }, []);
+
+  const handleToggleMaximize = useCallback((paneKey: PaneKey): void => {
+    setMaxPane(paneKey);
+  }, []);
+
+  // Tab 拖放（原型 dragstart/dragover/drop L298-300 + move-tab L231）
+  const handleDropTab = useCallback(
+    (targetPane: PaneKey, drag: PaneTabDragData, targetIndex: number | null): void => {
+      moveTab(drag.pane, drag.tabId, targetPane, targetIndex);
+    },
+    [],
+  );
+
+  // 分隔条拖拽：store 内钳制 28%~72%（原型 bindPaneResize L214）
+  const handleSplitRatio = useCallback((ratio: number): void => {
+    setSplitRatio(ratio);
   }, []);
 
   // Tree 选中 → Inspector 标题联动（当前路由树数据中按 key 反查标题）
@@ -218,20 +257,33 @@ export default function App() {
               >
                 {activeRoute === "workbench" ? (
                   <>
-                    {/* 分区 4：双 Pane + Tab（两 Pane 独立操作） */}
+                    {/* 分区 4：双 Pane + Tab（宽度由 splitRatio 控制，中间分隔条可拖拽） */}
                     <Pane
                       paneKey="left"
-                      state={leftPane}
+                      state={layout.panes.left}
+                      focused={layout.focusedPane === "left"}
+                      style={{
+                        flex: "0 0 auto",
+                        width: `calc(${(layout.splitRatio * 100).toFixed(2)}% - 5px)`,
+                      }}
                       onActivate={handlePaneActivate}
-                      onAdd={handlePaneAdd}
+                      onAddView={handlePaneAddView}
                       onClose={handlePaneClose}
+                      onFocusPane={handleFocusPane}
+                      onDropTab={handleDropTab}
+                      onToggleMaximize={handleToggleMaximize}
                     />
+                    <PaneSplitter onDragRatio={handleSplitRatio} />
                     <Pane
                       paneKey="right"
-                      state={rightPane}
+                      state={layout.panes.right}
+                      focused={layout.focusedPane === "right"}
                       onActivate={handlePaneActivate}
-                      onAdd={handlePaneAdd}
+                      onAddView={handlePaneAddView}
                       onClose={handlePaneClose}
+                      onFocusPane={handleFocusPane}
+                      onDropTab={handleDropTab}
+                      onToggleMaximize={handleToggleMaximize}
                     />
                   </>
                 ) : (
