@@ -27,6 +27,21 @@ Local-first 的 AI 软件组织操作系统：模块化单体 Control Plane + Te
 - 性能数值、部分权限格与状态转换阈值按 `NOT_FROZEN` 管理，待 I0 设备基线实测冻结。
 - 迭代路线：I0–I12 两阶段十三迭代；开发任务按「主分支领取 → 独立分支/Worktree → 独立 Code Review → 合并 → main 标记 Completed → 清理」纪律执行。
 
+## 工具链版本（固定口径）
+
+| 工具 | 固定版本 | 固定方式 |
+|---|---|---|
+| Node.js | v22.x（engines `>=22`，实测基线 v22.23.4） | `package.json` engines + lockfile |
+| pnpm | 12.26.0 | `package.json` `packageManager` |
+| Rust | 1.101.0（clippy/rustfmt） | `rust-toolchain.toml` |
+| Tauri CLI | 2.13.1 | lockfile（`@tauri-apps/cli`） |
+| PostgreSQL（内嵌） | 19.0.0-beta.20（embedded-postgres） | lockfile |
+| **Temporal CLI** | **v1.11.0**（内嵌 Temporal Server v1.33.0 / UI Server v2.61.0） | `scripts/dev-up.mjs` 启动前校验；升级须同步修改脚本内 `TEMPORAL_CLI_VERSION` 与本表 |
+
+- mac 本机 `pnpm install --frozen-lockfile` 需显式官方源：`--registry=https://registry.npmjs.org`（npmmirror 缺 `@embedded-postgres/darwin-x64@19.0.0-beta.20`，镜像差异）。
+- `scripts/dev-up.mjs` 在启动前校验 PATH 上 `temporal` 存在且版本为 v1.11.0，不匹配则拒绝启动并输出安装指引。
+- 版本校验状态：Temporal CLI 版本守卫 PASS（本机无 temporal → 拒绝路径实测）；`temporal server start-dev` + 内嵌 PG 端到端连通 `NOT_TESTED`。
+
 ## 本地目录
 
 ```
