@@ -4,7 +4,7 @@
 // 空数据态：输入无匹配时显示「无匹配结果」（Empty），不接真实搜索数据。
 // UI-FW：antd 默认亮色；不引入新依赖。
 import { Empty, Input, Modal, Typography } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 // 逻辑层（结果源 + 过滤纯函数）抽出为 command-palette-model.ts，纯函数导出供单测
 import { COMMAND_ITEMS, filterCommandItems } from "./command-palette-model";
 import type { RailRoute } from "./GlobalRail";
@@ -22,6 +22,12 @@ export interface CommandPaletteProps {
 export default function CommandPalette({ open, onClose, onSelectRoute }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const results = filterCommandItems(COMMAND_ITEMS, query);
+
+  // 关闭后重置查询词：对齐原型 closeModal() 清空 overlay DOM（重开为初始空输入 + 7 条结果）。
+  // Esc 经 shortcuts.ts 直接置 open=false 不走 handleClose，故统一在 open 变 false 时复位。
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
 
   const handleSelect = (route: RailRoute): void => {
     setQuery("");
