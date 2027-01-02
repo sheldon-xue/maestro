@@ -8,9 +8,11 @@ export interface AppBarProps {
   activeRouteLabel: string;
   /** 当前选中的工作项 ID（面包屑第三段，原型中仅 workbench 路由显示） */
   workItemId: string;
+  /** I1-T05：打开命令面板（原型 L250-251：search / quick-actions 两入口均打开面板） */
+  onOpenCommandPalette: () => void;
 }
 
-export default function AppBar({ activeRouteLabel, workItemId }: AppBarProps) {
+export default function AppBar({ activeRouteLabel, workItemId, onOpenCommandPalette }: AppBarProps) {
   return (
     <div
       style={{
@@ -62,8 +64,11 @@ export default function AppBar({ activeRouteLabel, workItemId }: AppBarProps) {
 
       <div style={{ flex: 1 }} />
 
-      {/* 搜索触发器（⌘K 占位，行为由 App.tsx 快捷键监听 console.log） */}
-      <Button style={{ width: 260, textAlign: "left", color: "rgba(0,0,0,0.45)" }}>
+      {/* 搜索触发器（⌘K，文案保持；I1-T05 接命令面板入口） */}
+      <Button
+        style={{ width: 260, textAlign: "left", color: "rgba(0,0,0,0.45)" }}
+        onClick={onOpenCommandPalette}
+      >
         <Space size={6}>
           <span>⌕</span>
           <span>搜索项目、工作项、员工或命令</span>
@@ -72,7 +77,9 @@ export default function AppBar({ activeRouteLabel, workItemId }: AppBarProps) {
       </Button>
 
       <Tooltip title="快捷操作">
-        <Button type="text">✳</Button>
+        <Button type="text" onClick={onOpenCommandPalette}>
+          ✳
+        </Button>
       </Tooltip>
       <Tooltip title="通知">
         <Badge dot>

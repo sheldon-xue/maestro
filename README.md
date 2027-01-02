@@ -57,3 +57,18 @@ docs/
 ```
 
 已同步到知识库的文档不在本地保留 Markdown 副本；新增、修改、重命名、删除一律在知识库进行。
+
+## 合并冲突解决（PR #21 ↔ PR #20）
+
+`feat/i1-t04-inspector-dock`（PR #21）合并 `origin/main`（已含 PR #20 = I1-T05 ⌘K 命令面板）时，`apps/desktop/src/App.tsx` 出现 2 处冲突。解决策略：**状态统一走 `layoutStore.ts`（T04），完整保留 I1-T05 ⌘K 链路，并存 T03 的 `layout-store.ts`**（两个 `useLayoutStore` 经 `useDockStore` / `usePaneStore` 别名区分）。
+
+核对点：
+
+| 来源 | 保留内容 | 核对位置 |
+|---|---|---|
+| I1-T04（PR #21） | `dockCollapsed` / `dockMaximized` / `dockActiveTab` / `inspectorCollapsed` / `inspectorPinned` 全走 `layoutStore` reducer；`?dock` / `?dockTab` / `?inspector` 取证入口；ContextBar、BottomDock、Inspector 6 类交互接线 | `apps/desktop/src/App.tsx`、`apps/desktop/src/layout/layoutStore.ts` |
+| I1-T05（PR #20） | `CommandPalette` import、`commandPaletteOpen`（含 `?palette=open` 初始化）、`handlePaletteSelectRoute`、`⌘K/Ctrl+K` + Esc 快捷键注册、AppBar 搜索按钮 / 快捷操作按钮入口 | `apps/desktop/src/App.tsx`、`apps/desktop/src/layout/CommandPalette.tsx`、`apps/desktop/src/shortcuts.ts` |
+| I1-T03 | 双 Pane + Tab / splitRatio / focusedPane / maxPane / 拖拽状态仍走 `layout-store.ts` | `apps/desktop/src/layout/layout-store.ts` |
+
+- 删除：main 侧 `useState(false)` 的 `inspectorCollapsed` / `dockCollapsed` / `dockTab` 及其 setter，以及 HEAD 侧冲突残留的旧 `PaneState` / `INITIAL_LEFT` / `INITIAL_RIGHT`；命令面板仅切路由，无与 dock 状态耦合的命令动作。
+- 验证：`pnpm lint`、`pnpm test`、`pnpm --filter @maestro/desktop test`、`pnpm build` 均 RC=0；Edge 无头（CDP 等待动画）截图 `docs/evidence/i1-t04-win/07-conflict-merge-palette.png`（`?palette=open`）与 `08-conflict-merge-dock.png`（`?dock=maximized&dockTab=terminal&palette=open`，双端功能同时渲染）。
