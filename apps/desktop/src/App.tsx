@@ -10,7 +10,6 @@ import { Alert, Empty, Layout, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 import AppBar from "./layout/AppBar";
 import BottomDock from "./layout/BottomDock";
-import type { DockTabKey } from "./layout/BottomDock";
 import ContextBar from "./layout/ContextBar";
 import GlobalRail from "./layout/GlobalRail";
 import type { RailRoute } from "./layout/GlobalRail";
@@ -19,6 +18,7 @@ import Pane from "./layout/Pane";
 import type { PaneState } from "./layout/Pane";
 import { makeInitialPane } from "./layout/Pane";
 import WorkspaceTree from "./layout/WorkspaceTree";
+import { layoutStore, useLayoutStore } from "./layout/layoutStore";
 import {
   ROUTE_DEFAULT_SELECTED,
   ROUTE_LABELS,
@@ -86,9 +86,13 @@ export default function App() {
   );
   const [leftPane, setLeftPane] = useState<PaneState>(INITIAL_LEFT);
   const [rightPane, setRightPane] = useState<PaneState>(INITIAL_RIGHT);
-  const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
-  const [dockCollapsed, setDockCollapsed] = useState(false);
-  const [dockTab, setDockTab] = useState<DockTabKey>("events");
+  // I1-T04：Inspector / Bottom Dock 状态入布局 store（与 T03 Tab 状态入 store 同构；不写 localStorage）
+  const layout = useLayoutStore();
+
+  // 仅测试/取证入口（README 已声明）：?dock=collapsed|maximized&dockTab=…&inspector=closed|pinned
+  useEffect(() => {
+    layoutStore.dispatch({ type: "apply-url-params", search: window.location.search });
+  }, []);
 
   // 路由切换：联动重置 Tree 选中为该路由默认行（原型 setRoute → renderTree active 行）
   const handleRouteChange = useCallback((route: RailRoute): void => {
@@ -184,7 +188,11 @@ export default function App() {
         {/* 中央列：ContextBar +（Workspace Tree / 主内容 / Inspector） */}
         <Layout style={{ minHeight: 0, height: "100%", display: "flex", flexDirection: "column" }}>
           {/* 次级分区：ContextBar（原型 `.contextbar`，随路由渲染标题与操作占位） */}
-          <ContextBar activeRoute={activeRoute} />
+          <ContextBar
+            activeRoute={activeRoute}
+            onToggleDock={() => layoutStore.dispatch({ type: "toggle-dock" })}
+            onToggleInspector={() => layoutStore.dispatch({ type: "toggle-inspector" })}
+          />
 
           <Layout style={{ minHeight: 0, flex: 1 }}>
             {/* 分区 3：Workspace Tree（数据源随路由切换） */}
@@ -239,26 +247,30 @@ export default function App() {
                 )}
               </Content>
 
-              {/* 分区 6：Bottom Dock */}
+              {/* 分区 6：Bottom Dock（切 Tab 强制展开，□ maximize 205↔300px） */}
               <BottomDock
-                collapsed={dockCollapsed}
-                onToggle={() => setDockCollapsed((prev) => !prev)}
-                activeTab={dockTab}
-                onTabChange={setDockTab}
+                collapsed={layout.dockCollapsed}
+                onToggle={() => layoutStore.dispatch({ type: "dock-expand" })}
+                activeTab={layout.dockActiveTab}
+                onTabChange={(tab) => layoutStore.dispatch({ type: "dock-tab", tab })}
+                maximized={layout.dockMaximized}
+                onMaximize={() => layoutStore.dispatch({ type: "dock-maximize" })}
               />
             </Layout>
 
-            {/* 分区 5：Inspector（标题随 Tree 选中联动，内容仍占位） */}
+            {/* 分区 5：Inspector（标题随 Tree 选中联动，内容仍占位；pin 仅视觉标记） */}
             <Sider
-              width={inspectorCollapsed ? 28 : 276}
+              width={layout.inspectorCollapsed ? 28 : 276}
               theme="light"
               style={{ background: "#fff", height: "100%" }}
             >
               <Inspector
-                collapsed={inspectorCollapsed}
-                onToggle={() => setInspectorCollapsed((prev) => !prev)}
+                collapsed={layout.inspectorCollapsed}
+                onToggle={() => layoutStore.dispatch({ type: "toggle-inspector" })}
                 workItemId="MAESTRO-142"
                 selectedTitle={selectedTreeTitle ?? undefined}
+                pinned={layout.inspectorPinned}
+                onTogglePin={() => layoutStore.dispatch({ type: "inspector-pin" })}
               />
             </Sider>
           </Layout>
