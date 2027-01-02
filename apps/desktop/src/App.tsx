@@ -5,6 +5,8 @@
 // I1-T03 新增：双 Pane + Tab 状态迁入可序列化 layout-store（splitRatio/panes/focusedPane）、
 // 「+」视图选择菜单、Tab 拖拽排序与跨面板移动（原型 dragstart/dragover/drop L298-300）、
 // 中列分隔条 pointer 拖拽分栏比例 28%~72%（原型 bindPaneResize L214）。
+// I1-T04 新增：Inspector / Bottom Dock 状态集中入 layoutStore.ts（6 类交互 + URL 取证入口）；
+// 与 I1-T03 的 Tab store（layout-store.ts）并存，经别名区分。
 // I1-T05 新增：命令面板（⌘K/Ctrl+K、AppBar 搜索按钮、快捷操作按钮三入口）；
 // 快捷键占位替换为 src/shortcuts.ts 集中注册（单监听分发 + 冲突检查表）。
 // 用 antd Layout 组装分区（对应原型分区见各组件顶部注释）：
@@ -16,7 +18,6 @@ import { useCallback, useEffect, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import AppBar from "./layout/AppBar";
 import BottomDock from "./layout/BottomDock";
-import type { DockTabKey } from "./layout/BottomDock";
 import CommandPalette from "./layout/CommandPalette";
 import ContextBar from "./layout/ContextBar";
 import GlobalRail from "./layout/GlobalRail";
@@ -32,10 +33,11 @@ import {
   moveTab,
   setMaxPane,
   setSplitRatio,
-  useLayoutStore,
+  useLayoutStore as usePaneStore,
 } from "./layout/layout-store";
 import type { PaneKey } from "./layout/layout-store";
 import WorkspaceTree from "./layout/WorkspaceTree";
+import { layoutStore, useLayoutStore as useDockStore } from "./layout/layoutStore";
 import {
   ROUTE_DEFAULT_SELECTED,
   ROUTE_LABELS,
@@ -121,15 +123,19 @@ export default function App() {
   const [selectedTreeKeys, setSelectedTreeKeys] = useState<string[]>(() =>
     ROUTE_DEFAULT_SELECTED[activeRoute],
   );
-  const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
-  const [dockCollapsed, setDockCollapsed] = useState(false);
-  const [dockTab, setDockTab] = useState<DockTabKey>("events");
+  // I1-T03：双 Pane + Tab 状态（splitRatio / panes / focusedPane / maxPane）
+  const paneLayout = usePaneStore();
+  // I1-T04：Inspector / Bottom Dock 状态入布局 store（与 T03 Tab 状态入 store 同构；不写 localStorage）
+  const dockLayout = useDockStore();
   // I1-T05：命令面板开关（三入口：⌘K/Ctrl+K、AppBar 搜索按钮、快捷操作按钮）
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(
     () => new URLSearchParams(window.location.search).get("palette") === "open",
   );
-  // I1-T03：双 Pane + Tab 状态迁入 layout-store（splitRatio / panes / focusedPane / maxPane）
-  const layout = useLayoutStore();
+
+  // 仅测试/取证入口（README 已声明）：?dock=collapsed|maximized&dockTab=…&inspector=closed|pinned
+  useEffect(() => {
+    layoutStore.dispatch({ type: "apply-url-params", search: window.location.search });
+  }, []);
 
   // 路由切换：联动重置 Tree 选中为该路由默认行（原型 setRoute → renderTree active 行）
   const handleRouteChange = useCallback((route: RailRoute): void => {
@@ -258,7 +264,11 @@ export default function App() {
         {/* 中央列：ContextBar +（Workspace Tree / 主内容 / Inspector） */}
         <Layout style={{ minHeight: 0, height: "100%", display: "flex", flexDirection: "column" }}>
           {/* 次级分区：ContextBar（原型 `.contextbar`，随路由渲染标题与操作占位） */}
-          <ContextBar activeRoute={activeRoute} />
+          <ContextBar
+            activeRoute={activeRoute}
+            onToggleDock={() => layoutStore.dispatch({ type: "toggle-dock" })}
+            onToggleInspector={() => layoutStore.dispatch({ type: "toggle-inspector" })}
+          />
 
           <Layout style={{ minHeight: 0, flex: 1 }}>
             {/* 分区 3：Workspace Tree（数据源随路由切换） */}
@@ -295,11 +305,11 @@ export default function App() {
                     {/* 分区 4：双 Pane + Tab（宽度由 splitRatio 控制，中间分隔条可拖拽） */}
                     <Pane
                       paneKey="left"
-                      state={layout.panes.left}
-                      focused={layout.focusedPane === "left"}
+                      state={paneLayout.panes.left}
+                      focused={paneLayout.focusedPane === "left"}
                       style={{
                         flex: "0 0 auto",
-                        width: `calc(${(layout.splitRatio * 100).toFixed(2)}% - 5px)`,
+                        width: `calc(${(paneLayout.splitRatio * 100).toFixed(2)}% - 5px)`,
                       }}
                       onActivate={handlePaneActivate}
                       onAddView={handlePaneAddView}
@@ -311,8 +321,8 @@ export default function App() {
                     <PaneSplitter onDragRatio={handleSplitRatio} />
                     <Pane
                       paneKey="right"
-                      state={layout.panes.right}
-                      focused={layout.focusedPane === "right"}
+                      state={paneLayout.panes.right}
+                      focused={paneLayout.focusedPane === "right"}
                       onActivate={handlePaneActivate}
                       onAddView={handlePaneAddView}
                       onClose={handlePaneClose}
@@ -326,26 +336,30 @@ export default function App() {
                 )}
               </Content>
 
-              {/* 分区 6：Bottom Dock */}
+              {/* 分区 6：Bottom Dock（切 Tab 强制展开，□ maximize 205↔300px） */}
               <BottomDock
-                collapsed={dockCollapsed}
-                onToggle={() => setDockCollapsed((prev) => !prev)}
-                activeTab={dockTab}
-                onTabChange={setDockTab}
+                collapsed={dockLayout.dockCollapsed}
+                onToggle={() => layoutStore.dispatch({ type: "dock-expand" })}
+                activeTab={dockLayout.dockActiveTab}
+                onTabChange={(tab) => layoutStore.dispatch({ type: "dock-tab", tab })}
+                maximized={dockLayout.dockMaximized}
+                onMaximize={() => layoutStore.dispatch({ type: "dock-maximize" })}
               />
             </Layout>
 
-            {/* 分区 5：Inspector（标题随 Tree 选中联动，内容仍占位） */}
+            {/* 分区 5：Inspector（标题随 Tree 选中联动，内容仍占位；pin 仅视觉标记） */}
             <Sider
-              width={inspectorCollapsed ? 28 : 276}
+              width={dockLayout.inspectorCollapsed ? 28 : 276}
               theme="light"
               style={{ background: "#fff", height: "100%" }}
             >
               <Inspector
-                collapsed={inspectorCollapsed}
-                onToggle={() => setInspectorCollapsed((prev) => !prev)}
+                collapsed={dockLayout.inspectorCollapsed}
+                onToggle={() => layoutStore.dispatch({ type: "toggle-inspector" })}
                 workItemId="MAESTRO-142"
                 selectedTitle={selectedTreeTitle ?? undefined}
+                pinned={dockLayout.inspectorPinned}
+                onTogglePin={() => layoutStore.dispatch({ type: "inspector-pin" })}
               />
             </Sider>
           </Layout>

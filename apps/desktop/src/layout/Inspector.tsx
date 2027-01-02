@@ -9,6 +9,9 @@ export interface InspectorProps {
   workItemId: string;
   /** Workspace Tree 当前选中行标题（I1-T02 联动：缺省回退 workItemId，内容仍占位） */
   selectedTitle?: string;
+  /** 固定态标记（原型 inspector-pin，仅布局壳视觉，不影响行为） */
+  pinned?: boolean;
+  onTogglePin?: () => void;
 }
 
 /** 原型 .inspector-section 的 kv 示例数据（工作项详情占位） */
@@ -19,7 +22,14 @@ const KV_ROWS: ReadonlyArray<readonly [string, string]> = [
   ["进度", "68%"],
 ];
 
-export default function Inspector({ collapsed, onToggle, workItemId, selectedTitle }: InspectorProps) {
+export default function Inspector({
+  collapsed,
+  onToggle,
+  workItemId,
+  selectedTitle,
+  pinned = false,
+  onTogglePin,
+}: InspectorProps) {
   if (collapsed) {
     // 折叠后留可展开手柄
     return (
@@ -73,9 +83,22 @@ export default function Inspector({ collapsed, onToggle, workItemId, selectedTit
         <Typography.Text strong style={{ fontSize: 11, letterSpacing: 0.3 }}>
           INSPECTOR
         </Typography.Text>
-        <Button type="text" size="small" onClick={onToggle} title="关闭">
-          ✕
-        </Button>
+        <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+          {pinned && <Tag color="processing" style={{ fontSize: 9, lineHeight: "16px" }}>PINNED</Tag>}
+          <Button
+            type="text"
+            size="small"
+            onClick={onTogglePin}
+            title="固定面板（仅布局壳）"
+            style={pinned ? { color: "#1677ff" } : undefined}
+            data-testid="inspector-pin"
+          >
+            ⌑
+          </Button>
+          <Button type="text" size="small" onClick={onToggle} title="关闭">
+            ✕
+          </Button>
+        </div>
       </div>
 
       {/* inspector-scroll：工作项详情占位 */}

@@ -7,6 +7,10 @@ import type { RailRoute } from "./GlobalRail";
 
 interface ContextBarProps {
   activeRoute: RailRoute;
+  /** 底部面板开合（原型 toggle-dock；未传时保持占位行为） */
+  onToggleDock?: () => void;
+  /** Inspector 开合（原型 toggle-inspector；未传时保持占位行为） */
+  onToggleInspector?: () => void;
 }
 
 const ROUTE_TITLES: Record<RailRoute, string> = {
@@ -19,7 +23,7 @@ const ROUTE_TITLES: Record<RailRoute, string> = {
   settings: "SETTINGS",
 };
 
-export default function ContextBar({ activeRoute }: ContextBarProps) {
+export default function ContextBar({ activeRoute, onToggleDock, onToggleInspector }: ContextBarProps) {
   const logPlaceholder = (action: string): void => {
     console.log(`[contextbar] ${action}（占位，移交后续域卡）`);
   };
@@ -41,10 +45,18 @@ export default function ContextBar({ activeRoute }: ContextBarProps) {
           <Button size="small" onClick={() => logPlaceholder("布局切换 side/stacked")}>
             布局
           </Button>
-          <Button size="small" onClick={() => logPlaceholder("底部面板开合")}>
+          <Button
+            size="small"
+            onClick={onToggleDock ?? (() => logPlaceholder("底部面板开合"))}
+            data-testid="toggle-dock"
+          >
             底部面板
           </Button>
-          <Button size="small" onClick={() => logPlaceholder("Inspector 开合")}>
+          <Button
+            size="small"
+            onClick={onToggleInspector ?? (() => logPlaceholder("Inspector 开合"))}
+            data-testid="toggle-inspector"
+          >
             Inspector
           </Button>
           <Button size="small" type="primary" onClick={() => logPlaceholder("新建工作项")}>

@@ -1,0 +1,225 @@
+=== pnpm lint ===
+$ eslint .
+lint RC=0
+=== pnpm test ===
+$ pnpm -r --workspace-concurrency=1 test
+Scope: 3 of 4 workspace projects
+$ vitest run
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/www/maestro/apps/core-api[39m
+
+ [32m✓[39m src/schema/schema-static.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mThe files belonging to this database system will be owned by user "xuesh".
+This user must also own the server process.
+
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mThe database cluster will be initialized with this locale configuration:
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m[STDERR] initdb: could not find suitable text search configuration for locale "Chinese (Simplified)_China.936"
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m  locale provider:   libc
+  LC_COLLATE:  Chinese (Simplified)_China.936
+  LC_CTYPE:    Chinese (Simplified)_China.936
+  LC_MESSAGES: C
+  LC_MONETARY: Chinese (Simplified)_China.936
+  LC_NUMERIC:  Chinese (Simplified)_China.936
+  LC_TIME:     Chinese (Simplified)_China.936
+Encoding "GBK" implied by locale is not allowed as a server-side encoding.
+The default database encoding will be set to "UTF8" instead.
+The default text search configuration will be set to "simple".
+
+Data page checksums are enabled.
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mfixing permissions on existing directory C:/Users/xuesh/AppData/Local/Temp/maestro-i0-05-Ec8xc5 ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mok
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mcreating subdirectories ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mok
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mselecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m100
+selecting default "shared_buffers" ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m128MB
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mselecting default time zone ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mAsia/Shanghai
+creating configuration files ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mok
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mrunning bootstrap script ... 
+
+ [32m✓[39m src/health/health.controller.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mok
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mperforming post-bootstrap initialization ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mok
+syncing data to disk ... 
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39mok
+
+Success. You can now start the database server using:
+
+    ^"D^:^\www^\maestro^\node^_modules^\^.pnpm^\^@embedded^-postgres^+windows^-x64^@19^.0^.0^-beta^.20^\node^_modules^\^@embedded^-postgres^\windows^-x64^\native^\bin^\pg^_ctl^" -D ^"C^:^\Users^\xuesh^\AppData^\Local^\Temp^\maestro^-i0^-05^-Ec8xc5^" -l logfile start
+
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m2027-01-02 23:02:13.819 CST [20828] LOG:  starting PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m2027-01-02 23:02:13.824 CST [20828] LOG:  listening on IPv6 address "::1", port 55432
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m2027-01-02 23:02:13.824 CST [20828] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m2027-01-02 23:02:13.894 CST [24092] LOG:  database system was shut down at 2027-01-02 23:02:09 CST
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)
+[22m[39m2027-01-02 23:02:13.905 CST [20828] LOG:  database system is ready to accept connections
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects employees with cli_id with 42703
+[22m[39m2027-01-02 23:02:15.668 CST [22964] ERROR:  column "cli_id" of relation "employees" does not exist at character 59
+2027-01-02 23:02:15.668 CST [22964] STATEMENT:  INSERT INTO employees (id, organization_id, display_name, cli_id) VALUES ('x1', 'org-00000000-0000-4000-8000-000000000001', 'X', 'cli-x')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects employees with provider_session_id with 42703
+[22m[39m2027-01-02 23:02:15.669 CST [22964] ERROR:  column "provider_session_id" of relation "employees" does not exist at character 59
+2027-01-02 23:02:15.669 CST [22964] STATEMENT:  INSERT INTO employees (id, organization_id, display_name, provider_session_id) VALUES ('x2', 'org-00000000-0000-4000-8000-000000000001', 'X', 'ps-x')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects employees with team_id (belongs via team_members) with 42703
+[22m[39m2027-01-02 23:02:15.670 CST [22964] ERROR:  column "team_id" of relation "employees" does not exist at character 59
+2027-01-02 23:02:15.670 CST [22964] STATEMENT:  INSERT INTO employees (id, organization_id, display_name, team_id) VALUES ('x3', 'org-00000000-0000-4000-8000-000000000001', 'X', 'team-00000000-0000-4000-8000-000000000001')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects teams with workflow_id (combine via execution_plan_snapshots) with 42703
+[22m[39m2027-01-02 23:02:15.671 CST [22964] ERROR:  column "workflow_id" of relation "teams" does not exist at character 47
+2027-01-02 23:02:15.671 CST [22964] STATEMENT:  INSERT INTO teams (id, organization_id, name, workflow_id) VALUES ('x4', 'org-00000000-0000-4000-8000-000000000001', 'X', 'wf-x')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects workflows with team_id (SCHEMA-BAN-03) with 42703
+[22m[39m2027-01-02 23:02:15.671 CST [22964] ERROR:  column "team_id" of relation "workflows" does not exist at character 51
+2027-01-02 23:02:15.671 CST [22964] STATEMENT:  INSERT INTO workflows (id, organization_id, name, team_id) VALUES ('x5', 'org-00000000-0000-4000-8000-000000000001', 'X', 'team-00000000-0000-4000-8000-000000000001')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects workflows with cli_id with 42703
+[22m[39m2027-01-02 23:02:15.672 CST [22964] ERROR:  column "cli_id" of relation "workflows" does not exist at character 51
+2027-01-02 23:02:15.672 CST [22964] STATEMENT:  INSERT INTO workflows (id, organization_id, name, cli_id) VALUES ('x6', 'org-00000000-0000-4000-8000-000000000001', 'X', 'cli-x')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mrejects team_members with session_id with 42703
+[22m[39m2027-01-02 23:02:15.673 CST [22964] ERROR:  column "session_id" of relation "team_members" does not exist at character 62
+2027-01-02 23:02:15.673 CST [22964] STATEMENT:  INSERT INTO team_members (id, team_id, employee_id, role_id, session_id) VALUES ('x7', 'team-00000000-0000-4000-8000-000000000001', 'emp-00000000-0000-4000-8000-000000000001', 'role-00000000-0000-4000-8000-000000000001', 's-x')
+
+
+[90mstdout[2m | src/schema/schema-bans.spec.ts[2m > [22m[2mI0-05 domain schema baseline (SCHEMA-BAN-01~06)[2m > [22m[2mround-trips a MaestroEvent envelope into domain_events (§10.3)
+[22m[39m2027-01-02 23:02:15.708 CST [22964] ERROR:  duplicate key value violates unique constraint "domain_events_pkey"
+2027-01-02 23:02:15.708 CST [22964] DETAIL:  Key (event_id)=(0e000000-0000-4000-8000-000000000001) already exists.
+2027-01-02 23:02:15.708 CST [22964] STATEMENT:  INSERT INTO domain_events (event_id, event_type, schema_version, organization_id, correlation_id, payload)
+	         VALUES ($1,'dup',1,$2,'corr-1','{}')
+
+
+ [32m✓[39m src/schema/schema-bans.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 11769[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 23:02:03
+[2m   Duration [22m 12.57s[2m (transform 260ms, setup 0ms, collect 1.35s, tests 11.78s, environment 1ms, prepare 663ms)[22m
+
+$ vitest run
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/www/maestro/apps/desktop[39m
+
+ [32m✓[39m src/app-meta.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/layout/layoutStore.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 23:02:17
+[2m   Duration [22m 614ms[2m (transform 56ms, setup 0ms, collect 125ms, tests 8ms, environment 0ms, prepare 390ms)[22m
+
+$ vitest run
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/www/maestro/apps/runtime-node[39m
+
+ [32m✓[39m src/index.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 23:02:18
+[2m   Duration [22m 575ms[2m (transform 52ms, setup 0ms, collect 67ms, tests 3ms, environment 0ms, prepare 193ms)[22m
+
+test RC=0
+=== pnpm build ===
+$ pnpm -r build
+apps/core-api build$ tsc -p tsconfig.build.json
+apps/runtime-node build$ tsc -p tsconfig.json
+apps/desktop build$ tsc --noEmit -p tsconfig.json && vite build
+apps/runtime-node build: Done
+apps/core-api build: Done
+apps/desktop build: vite v7.3.8 building client environment for production...
+apps/desktop build: transforming...
+apps/desktop build: ✓ 1441 modules transformed.
+apps/desktop build: rendering chunks...
+apps/desktop build: computing gzip size...
+apps/desktop build: dist/index.html                  0.33 kB │ gzip:   0.24 kB
+apps/desktop build: dist/assets/index-B4U71SWD.js  812.32 kB │ gzip: 258.73 kB
+apps/desktop build: 
+apps/desktop build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/desktop build: - Using dynamic import() to code-split the application
+apps/desktop build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+apps/desktop build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/desktop build: ✓ built in 6.39s
+apps/desktop build: Done
+build RC=0
+=== git env ===
+07c1040 Merge pull request #18 from sheldon-xue/feat/i1-t02-win-half
+feat/i1-t04-inspector-dock
+v22.23.4
+12.26.0
