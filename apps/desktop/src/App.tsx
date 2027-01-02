@@ -5,6 +5,8 @@
 // I1-T03 新增：双 Pane + Tab 状态迁入可序列化 layout-store（splitRatio/panes/focusedPane）、
 // 「+」视图选择菜单、Tab 拖拽排序与跨面板移动（原型 dragstart/dragover/drop L298-300）、
 // 中列分隔条 pointer 拖拽分栏比例 28%~72%（原型 bindPaneResize L214）。
+// I1-T05 新增：命令面板（⌘K/Ctrl+K、AppBar 搜索按钮、快捷操作按钮三入口）；
+// 快捷键占位替换为 src/shortcuts.ts 集中注册（单监听分发 + 冲突检查表）。
 // 用 antd Layout 组装分区（对应原型分区见各组件顶部注释）：
 // 1 AppBar（顶栏） 2 GlobalRail（rail 7 导航） 3 WorkspaceTree 4 双 Pane + Tab 5 Inspector 6 Bottom Dock
 // 次级分区：G0.3 横幅（原型 `.g03-banner`，静态 Alert）+ ContextBar（原型 `.contextbar`，随路由）
@@ -15,6 +17,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import AppBar from "./layout/AppBar";
 import BottomDock from "./layout/BottomDock";
 import type { DockTabKey } from "./layout/BottomDock";
+import CommandPalette from "./layout/CommandPalette";
 import ContextBar from "./layout/ContextBar";
 import GlobalRail from "./layout/GlobalRail";
 import type { RailRoute } from "./layout/GlobalRail";
@@ -40,6 +43,7 @@ import {
   findNodeTitle,
   parseRouteParam,
 } from "./navigation/routes";
+import { initGlobalShortcuts, registerShortcut, unregisterShortcut } from "./shortcuts";
 
 const { Header, Sider, Content } = Layout;
 
@@ -120,6 +124,10 @@ export default function App() {
   const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [dockTab, setDockTab] = useState<DockTabKey>("events");
+  // I1-T05：命令面板开关（三入口：⌘K/Ctrl+K、AppBar 搜索按钮、快捷操作按钮）
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(
+    () => new URLSearchParams(window.location.search).get("palette") === "open",
+  );
   // I1-T03：双 Pane + Tab 状态迁入 layout-store（splitRatio / panes / focusedPane / maxPane）
   const layout = useLayoutStore();
 
@@ -129,6 +137,20 @@ export default function App() {
     setSelectedTreeKeys(ROUTE_DEFAULT_SELECTED[route]);
   }, []);
 
+  // 命令面板选中结果：关面板 + 切路由（复用上方 setter 链路，原型 L286 data-route 分支）
+  const handlePaletteSelectRoute = useCallback(
+    (route: RailRoute): void => {
+      setCommandPaletteOpen(false);
+      handleRouteChange(route);
+    },
+    [handleRouteChange],
+  );
+
+  // AppBar 搜索按钮 / 快捷操作按钮：打开命令面板（原型 L250-251 两 action 均 searchModal）
+  const handleOpenCommandPalette = useCallback((): void => {
+    setCommandPaletteOpen(true);
+  }, []);
+
   // ?route= 写回 URL（仅 replaceState，不触发导航；便于截图取证与后续 E2E）
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -136,20 +158,29 @@ export default function App() {
     window.history.replaceState(null, "", url.toString());
   }, [activeRoute]);
 
-  // 快捷键占位（以原型为准：⌘K / Ctrl+K 搜索、Escape 关闭浮层；原型未定义的不发明）
+  // 快捷键（原型 L294-295）：经 shortcuts.ts 注册表集中登记、单监听分发。
+  // Esc 仅在面板打开时消费（when 门槛），随 open 变化重登记。
   useEffect(() => {
-    const handler = (e: KeyboardEvent): void => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        console.log("[shortcut] ⌘K / Ctrl+K → 搜索 / 命令面板（占位）");
-      }
-      if (e.key === "Escape") {
-        console.log("[shortcut] Escape → 关闭浮层（占位）");
-      }
+    registerShortcut({
+      id: "open-command-palette",
+      displayKeys: "⌘K / Ctrl+K",
+      match: (e) => (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k",
+      handler: () => setCommandPaletteOpen(true),
+    });
+    registerShortcut({
+      id: "close-overlay-escape",
+      displayKeys: "Escape",
+      match: (e) => e.key === "Escape",
+      when: () => commandPaletteOpen,
+      handler: () => setCommandPaletteOpen(false),
+    });
+    const cleanup = initGlobalShortcuts();
+    return () => {
+      cleanup();
+      unregisterShortcut("open-command-palette");
+      unregisterShortcut("close-overlay-escape");
     };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
+  }, [commandPaletteOpen]);
 
   // Pane 回调全部走 layout-store 动作（激活即聚焦，原型 activate-tab L229）
   const handlePaneActivate = useCallback((paneKey: PaneKey, activeKey: string): void => {
@@ -203,7 +234,11 @@ export default function App() {
           lineHeight: "normal",
         }}
       >
-        <AppBar activeRouteLabel={ROUTE_LABELS[activeRoute]} workItemId="MAESTRO-142" />
+        <AppBar
+          activeRouteLabel={ROUTE_LABELS[activeRoute]}
+          workItemId="MAESTRO-142"
+          onOpenCommandPalette={handleOpenCommandPalette}
+        />
       </Header>
 
       {/* G0.3 横幅：原型 `.g03-banner`，纯静态提示（演示数据 / UNSUPPORTED / 壳交互 NOT_TESTED） */}
@@ -316,6 +351,13 @@ export default function App() {
           </Layout>
         </Layout>
       </Layout>
+
+      {/* I1-T05：命令面板（原型 searchModal；Esc/遮罩关闭，选中切路由） */}
+      <CommandPalette
+        open={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        onSelectRoute={handlePaletteSelectRoute}
+      />
     </Layout>
   );
 }
