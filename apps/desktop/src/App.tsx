@@ -9,6 +9,8 @@
 // 与 I1-T03 的 Tab store（layout-store.ts）并存，经别名区分。
 // I1-T05 新增：命令面板（⌘K/Ctrl+K、AppBar 搜索按钮、快捷操作按钮三入口）；
 // 快捷键占位替换为 src/shortcuts.ts 集中注册（单监听分发 + 冲突检查表）。
+// I1-T06 新增：挂载时按 ?uid&org[&scope] 归属恢复 v2 布局并订阅两份 store 自动持久化
+// （复合键 maestro:layout:v2:${userId}:${organizationId}:${scope}；身份缺失保持内存态不写脏键）。
 // 用 antd Layout 组装分区（对应原型分区见各组件顶部注释）：
 // 1 AppBar（顶栏） 2 GlobalRail（rail 7 导航） 3 WorkspaceTree 4 双 Pane + Tab 5 Inspector 6 Bottom Dock
 // 次级分区：G0.3 横幅（原型 `.g03-banner`，静态 Alert）+ ContextBar（原型 `.contextbar`，随路由）
@@ -38,6 +40,10 @@ import {
 import type { PaneKey } from "./layout/layout-store";
 import WorkspaceTree from "./layout/WorkspaceTree";
 import { layoutStore, useLayoutStore as useDockStore } from "./layout/layoutStore";
+import {
+  attachLayoutPersistence,
+  parseLayoutOwnerFromSearch,
+} from "./layout/layout-persistence-runtime";
 import {
   ROUTE_DEFAULT_SELECTED,
   ROUTE_LABELS,
@@ -132,9 +138,14 @@ export default function App() {
     () => new URLSearchParams(window.location.search).get("palette") === "open",
   );
 
-  // 仅测试/取证入口（README 已声明）：?dock=collapsed|maximized&dockTab=…&inspector=closed|pinned
+  // I1-T06 持久化 + 仅测试/取证入口（README 已声明）：
+  // 1) 按 ?uid&org[&scope] 归属恢复持久化布局并订阅两侧 store 自动保存（身份缺失 → 内存态）；
+  // 2) 恢复后再应用 ?dock=collapsed|maximized&dockTab=…&inspector=closed|pinned 取证参数。
   useEffect(() => {
+    const owner = parseLayoutOwnerFromSearch(window.location.search);
+    const handle = attachLayoutPersistence(owner, window.localStorage);
     layoutStore.dispatch({ type: "apply-url-params", search: window.location.search });
+    return () => handle.dispose();
   }, []);
 
   // 路由切换：联动重置 Tree 选中为该路由默认行（原型 setRoute → renderTree active 行）
