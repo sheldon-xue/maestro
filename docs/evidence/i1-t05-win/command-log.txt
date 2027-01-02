@@ -1,0 +1,93 @@
+# I1-T05 Windows half-round command log
+# Date: 2027-01-03 (local), worktree: C:/Users/xuesh/AppData/Local/Temp/wt-i1-t05-win
+# Branch: evidence/i1-t05-win-half, base main: 72e8bbcdc3e156af6c8439187821eccdea4e81af
+# OS: Microsoft Windows 11 家庭版 中文版 (10.0.26300.0), user: xuesh
+# Node: v22.23.4, pnpm: 12.26.0, Edge: Edg/159.0.4402.78 (HeadlessChrome/159.0.0.0)
+
+$ cd C:/Users/xuesh/AppData/Local/Temp/wt-i1-t05-win
+$ git status --short
+(empty)
+$ git log -1 --oneline
+72e8bbc Merge pull request #25 from sheldon-xue/docs/spec11-cadence
+
+$ pnpm --filter @maestro/desktop build
+Progress: resolved 266, reused 266, downloaded 0, added 257
+Progress: resolved 268, reused 268, downloaded 0, added 259
+Progress: resolved 274, reused 274, downloaded 0, added 265
+Progress: resolved 277, reused 277, downloaded 0, added 268
+Progress: resolved 279, reused 279, downloaded 0, added 270
+Progress: resolved 281, reused 281, downloaded 0, added 272
+Progress: resolved 285, reused 285, downloaded 0, added 277
+Progress: resolved 286, reused 286, downloaded 0, added 280
+Progress: resolved 288, reused 288, downloaded 0, added 281
+Progress: resolved 290, reused 290, downloaded 0, added 283
+Progress: resolved 292, reused 292, downloaded 0, added 286
+Progress: resolved 293, reused 293, downloaded 0, added 288
+Progress: resolved 294, reused 294, downloaded 0, added 289
+Progress: resolved 294, reused 294, downloaded 0, added 290
+Progress: resolved 294, reused 294, downloaded 0, added 292
+Progress: resolved 294, reused 294, downloaded 0, added 294
+Progress: resolved 294, reused 294, downloaded 0, added 294, done
+Packages: +294 (100% reused)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+✓ Lockfile passes supply-chain policies
+✓ 2 dependencies were built: @embedded-postgres/windows-x64@19.0.0-beta.20 and esbuild@0.28.2
+· Lockfile is up to date, resolution step is skipped
+
+Done in 2m 2.2s using pnpm v12.26.0
+$ tsc --noEmit -p tsconfig.json && vite build
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1445 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:   0.24 kB
+dist/assets/index-D5mzn-28.js  911.46 kB │ gzip: 287.43 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks: https://rollupjs.org/configuration-options/#chunking
+- Adjust chunk size limit for warning to build.chunkSizeWarningLimit
+✓ built in 20.28s
+
+# Note: pnpm v12 auto-restored node_modules from local store (100% reused, 0 downloaded);
+# no explicit `pnpm install` was issued.
+
+$ cd C:/Users/xuesh/AppData/Local/Temp/wt-i1-t05-win/apps/desktop
+$ ./node_modules/.bin/vite preview --port 4174 --strictPort --host 127.0.0.1
+  -> http://127.0.0.1:4174/ ready, HTTP 200 (background task myLbgz)
+
+$ "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" \
+    --headless=new --no-sandbox --remote-debugging-port=9223 \
+    --user-data-dir="C:/Users/xuesh/AppData/Local/Temp/i1-t05-win-edge-profile" \
+    --window-size=1440,900 --no-first-run --no-default-browser-check --disable-gpu about:blank
+  -> CDP http://127.0.0.1:9223/json/version: Edg/159.0.4402.78 (background task GRcv1e)
+
+$ node C:/Users/xuesh/AppData/Local/Temp/i1-t05-win-cdp.mjs \
+    C:/Users/xuesh/AppData/Local/Temp/wt-i1-t05-win/docs/evidence/i1-t05-win
+CDP target: http://127.0.0.1:4174/?route=workbench ws://127.0.0.1:9223/devtools/page/1420E096536F8468B8DDBBBC6BDF7F5F
+NAVIGATE http://127.0.0.1:4174/
+STATE after-navigate {"modalVisible":false,"modalOpacity":null,"inputValue":null,"activeTag":"BODY","activeAria":null,"optionCount":0,"options":[],"footer":null}
+SHOT 00-initial.png 108392 bytes
+INPUT ctrl+k
+STATE after-ctrl-k {"modalVisible":true,"modalOpacity":"1","inputValue":"","activeTag":"DIV","activeAria":null,"optionCount":7,"options":["▸前往工作台","▸前往工作中心","▸前往AI 组织","▸前往工作流","▸前往知识中心","▸前往质量治理","▸前往设置"],"footer":"⌘/Ctrl+K 命令面板 · 全局搜索（占位，数据态归后续域卡）"}
+SHOT 01-ctrl-k-open.png 121514 bytes
+INPUT Escape
+STATE after-escape {"modalVisible":false,"modalOpacity":"1","inputValue":"","activeTag":"BODY","activeAria":null,"optionCount":7,"options":["▸前往工作台","▸前往工作中心","▸前往AI 组织","▸前往工作流","▸前往知识中心","▸前往质量治理","▸前往设置"],"footer":"⌘/Ctrl+K 命令面板 · 全局搜索（占位，数据态归后续域卡）"}
+SHOT 02-esc-closed.png 108392 bytes
+INPUT ctrl+k (again)
+CLICK input at 720 139
+INPUT text 'work'
+STATE after-filter-work {"modalVisible":true,"modalOpacity":"1","inputValue":"work","activeTag":"INPUT","activeAria":"命令面板搜索","optionCount":3,"options":["▸前往工作台","▸前往工作中心","▸前往工作流"],"footer":"⌘/Ctrl+K 命令面板 · 全局搜索（占位，数据态归后续域卡）"}
+SHOT 03-filter-results.png 111637 bytes
+RESULT {"ctrlKOpened":true,"escClosed":true,"filterWork":true,"initialOptions":0,"openOptions":7,"filteredOptions":["▸前往工作台","▸前往工作中心","▸前往工作流"]}
+
+# Earlier diagnostic runs (same script, before fixes) — kept for auditability:
+# Run A: window-size 1440x900 under headless=new produced a clipped ~368x320 viewport;
+#        dispatchKeyEvent text for letters did not insert (focus was on modal DIV).
+#        RESULT {"ctrlKOpened":true,"escClosed":true,"filterWork":false,...}
+# Run B: Emulation.setDeviceMetricsOverride(1440x900) + Input.insertText without focus:
+#        RESULT {"ctrlKOpened":true,"escClosed":true,"filterWork":false,...}
+# Fix: Emulation.setDeviceMetricsOverride + Input.dispatchMouseEvent click on .ant-modal input
+#      + rawKeyDown/char/keyUp per character => inputValue "work", 3 filtered options.
+# ?palette=open URL hook was NOT used; all open states were produced by real Ctrl+K key events.
