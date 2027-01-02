@@ -385,6 +385,11 @@ export function useLayoutStore(): WorkspaceLayoutState {
   return useSyncExternalStore(subscribeLayout, getLayoutSnapshot);
 }
 
+/** I1-T06：以持久化恢复的 Pane/Tab 布局整体替换当前状态（不经过动作校验） */
+export function hydrateLayoutState(state: WorkspaceLayoutState): void {
+  notify(state);
+}
+
 // ---------------------------------------------------------------------------
 // store 动作（App / Pane 直接调用）
 // ---------------------------------------------------------------------------

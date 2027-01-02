@@ -1,0 +1,37 @@
+# I1-T06 macOS half-round command log
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+
+$ node -v && pnpm -v
+v22.23.4
+12.26.0
+
+$ pnpm --filter @maestro/desktop exec tsc --noEmit -p tsconfig.json
+RC=0
+$ pnpm --filter @maestro/desktop test
+  degraded: [33mfalse[39m,
+  reason: [90mundefined[39m
+}
+
+ ✓ src/layout/layout-persistence-runtime.test.ts (12 tests) 21ms
+ ✓ src/shortcuts.test.ts (10 tests) 14ms
+
+ Test Files  6 passed (6)
+      Tests  69 passed (69)
+   Start at  01:28:33
+   Duration  3.25s (transform 317ms, setup 0ms, collect 3.09s, tests 76ms, environment 1ms, prepare 1.06s)
+
+$ pnpm --filter @maestro/desktop build
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.79s
+$ pnpm lint
+$ eslint .
+RC=0
+
+# evidence capture
+$ node /tmp/t06-evidence.mjs docs/evidence/i1-t06-mac/screenshots
+(7 states captured, see observed.json)

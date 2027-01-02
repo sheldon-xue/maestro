@@ -1,0 +1,356 @@
+{
+  "initial": {
+    "raw": null,
+    "parsed": null,
+    "activeTabs": [
+      "Agent Chat · 空态",
+      "工作流画布",
+      "运行事件"
+    ],
+    "dockCollapsed": false,
+    "pinnedTag": false,
+    "siderWidths": [
+      68,
+      258,
+      276
+    ]
+  },
+  "actions": {
+    "clickedTab": true,
+    "addClicked": true,
+    "menuClicked": true,
+    "dockTabClicked": true,
+    "dockCollapsedClick": true,
+    "pinClick": true
+  },
+  "after": {
+    "raw": "{\"schemaVersion\":2,\"owner\":{\"userId\":\"u-1001\",\"organizationId\":\"org-42\",\"scope\":\"workbench\"},\"savedAt\":1798910873154,\"splitRatio\":0.6119221411192214,\"panes\":{\"left\":{\"activeKey\":\"diff\",\"tabs\":[{\"id\":\"chat\",\"label\":\"Agent Chat · 空态\"},{\"id\":\"board\",\"label\":\"任务看板\"},{\"id\":\"collab\",\"label\":\"投递状态 / Inbox\"},{\"id\":\"exec\",\"label\":\"Execution Center\"},{\"id\":\"gate\",\"label\":\"Decision Gate\"},{\"id\":\"diff\",\"label\":\"Diff Review · BLOCKED\"}]},\"right\":{\"activeKey\":\"preflight\",\"tabs\":[{\"id\":\"workflow\",\"label\":\"工作流画布\"},{\"id\":\"preflight\",\"label\":\"Preflight / 能力矩阵\"},{\"id\":\"diff\",\"label\":\"Diff Review · BLOCKED\"},{\"id\":\"terminal\",\"label\":\"Terminal · UNSUPPORTED\"},{\"id\":\"knowledge\",\"label\":\"知识审核发布\"},{\"id\":\"policy\",\"label\":\"权限 / 策略设置\"}]}},\"focusedPane\":\"left\",\"maxPane\":null,\"dock\":{\"collapsed\":true,\"maximized\":false,\"activeTab\":\"tests\"},\"inspector\":{\"collapsed\":false,\"pinned\":true}}",
+    "parsed": {
+      "schemaVersion": 2,
+      "owner": {
+        "userId": "u-1001",
+        "organizationId": "org-42",
+        "scope": "workbench"
+      },
+      "savedAt": 1798910873154,
+      "splitRatio": 0.6119221411192214,
+      "panes": {
+        "left": {
+          "activeKey": "diff",
+          "tabs": [
+            {
+              "id": "chat",
+              "label": "Agent Chat · 空态"
+            },
+            {
+              "id": "board",
+              "label": "任务看板"
+            },
+            {
+              "id": "collab",
+              "label": "投递状态 / Inbox"
+            },
+            {
+              "id": "exec",
+              "label": "Execution Center"
+            },
+            {
+              "id": "gate",
+              "label": "Decision Gate"
+            },
+            {
+              "id": "diff",
+              "label": "Diff Review · BLOCKED"
+            }
+          ]
+        },
+        "right": {
+          "activeKey": "preflight",
+          "tabs": [
+            {
+              "id": "workflow",
+              "label": "工作流画布"
+            },
+            {
+              "id": "preflight",
+              "label": "Preflight / 能力矩阵"
+            },
+            {
+              "id": "diff",
+              "label": "Diff Review · BLOCKED"
+            },
+            {
+              "id": "terminal",
+              "label": "Terminal · UNSUPPORTED"
+            },
+            {
+              "id": "knowledge",
+              "label": "知识审核发布"
+            },
+            {
+              "id": "policy",
+              "label": "权限 / 策略设置"
+            }
+          ]
+        }
+      },
+      "focusedPane": "left",
+      "maxPane": null,
+      "dock": {
+        "collapsed": true,
+        "maximized": false,
+        "activeTab": "tests"
+      },
+      "inspector": {
+        "collapsed": false,
+        "pinned": true
+      }
+    },
+    "activeTabs": [
+      "Diff Review · BLOCKED",
+      "Preflight / 能力矩阵",
+      "测试输出"
+    ],
+    "dockCollapsed": true,
+    "pinnedTag": true,
+    "siderWidths": [
+      68,
+      258,
+      276
+    ]
+  },
+  "restored": {
+    "raw": "{\"schemaVersion\":2,\"owner\":{\"userId\":\"u-1001\",\"organizationId\":\"org-42\",\"scope\":\"workbench\"},\"savedAt\":1798910873154,\"splitRatio\":0.6119221411192214,\"panes\":{\"left\":{\"activeKey\":\"diff\",\"tabs\":[{\"id\":\"chat\",\"label\":\"Agent Chat · 空态\"},{\"id\":\"board\",\"label\":\"任务看板\"},{\"id\":\"collab\",\"label\":\"投递状态 / Inbox\"},{\"id\":\"exec\",\"label\":\"Execution Center\"},{\"id\":\"gate\",\"label\":\"Decision Gate\"},{\"id\":\"diff\",\"label\":\"Diff Review · BLOCKED\"}]},\"right\":{\"activeKey\":\"preflight\",\"tabs\":[{\"id\":\"workflow\",\"label\":\"工作流画布\"},{\"id\":\"preflight\",\"label\":\"Preflight / 能力矩阵\"},{\"id\":\"diff\",\"label\":\"Diff Review · BLOCKED\"},{\"id\":\"terminal\",\"label\":\"Terminal · UNSUPPORTED\"},{\"id\":\"knowledge\",\"label\":\"知识审核发布\"},{\"id\":\"policy\",\"label\":\"权限 / 策略设置\"}]}},\"focusedPane\":\"left\",\"maxPane\":null,\"dock\":{\"collapsed\":true,\"maximized\":false,\"activeTab\":\"tests\"},\"inspector\":{\"collapsed\":false,\"pinned\":true}}",
+    "parsed": {
+      "schemaVersion": 2,
+      "owner": {
+        "userId": "u-1001",
+        "organizationId": "org-42",
+        "scope": "workbench"
+      },
+      "savedAt": 1798910873154,
+      "splitRatio": 0.6119221411192214,
+      "panes": {
+        "left": {
+          "activeKey": "diff",
+          "tabs": [
+            {
+              "id": "chat",
+              "label": "Agent Chat · 空态"
+            },
+            {
+              "id": "board",
+              "label": "任务看板"
+            },
+            {
+              "id": "collab",
+              "label": "投递状态 / Inbox"
+            },
+            {
+              "id": "exec",
+              "label": "Execution Center"
+            },
+            {
+              "id": "gate",
+              "label": "Decision Gate"
+            },
+            {
+              "id": "diff",
+              "label": "Diff Review · BLOCKED"
+            }
+          ]
+        },
+        "right": {
+          "activeKey": "preflight",
+          "tabs": [
+            {
+              "id": "workflow",
+              "label": "工作流画布"
+            },
+            {
+              "id": "preflight",
+              "label": "Preflight / 能力矩阵"
+            },
+            {
+              "id": "diff",
+              "label": "Diff Review · BLOCKED"
+            },
+            {
+              "id": "terminal",
+              "label": "Terminal · UNSUPPORTED"
+            },
+            {
+              "id": "knowledge",
+              "label": "知识审核发布"
+            },
+            {
+              "id": "policy",
+              "label": "权限 / 策略设置"
+            }
+          ]
+        }
+      },
+      "focusedPane": "left",
+      "maxPane": null,
+      "dock": {
+        "collapsed": true,
+        "maximized": false,
+        "activeTab": "tests"
+      },
+      "inspector": {
+        "collapsed": false,
+        "pinned": true
+      }
+    },
+    "activeTabs": [
+      "Diff Review · BLOCKED",
+      "Preflight / 能力矩阵",
+      "测试输出"
+    ],
+    "dockCollapsed": true,
+    "pinnedTag": true,
+    "siderWidths": [
+      68,
+      258,
+      276
+    ]
+  },
+  "degraded": {
+    "raw": null,
+    "parsed": null,
+    "activeTabs": [
+      "Agent Chat · 空态",
+      "工作流画布",
+      "运行事件"
+    ],
+    "dockCollapsed": false,
+    "pinnedTag": false,
+    "siderWidths": [
+      68,
+      258,
+      276
+    ]
+  },
+  "migrated": {
+    "raw": "{\"schemaVersion\":2,\"owner\":{\"userId\":\"u-1001\",\"organizationId\":\"org-42\",\"scope\":\"workbench\"},\"savedAt\":1798910882999,\"splitRatio\":0.62,\"panes\":{\"left\":{\"activeKey\":\"chat\",\"tabs\":[{\"id\":\"chat\",\"label\":\"Agent Chat · 空态\"},{\"id\":\"board\",\"label\":\"任务看板\"}]},\"right\":{\"activeKey\":\"workflow\",\"tabs\":[{\"id\":\"workflow\",\"label\":\"工作流画布\"}]}},\"focusedPane\":\"right\",\"maxPane\":null,\"dock\":{\"collapsed\":false,\"maximized\":false,\"activeTab\":\"events\"},\"inspector\":{\"collapsed\":false,\"pinned\":false}}",
+    "parsed": {
+      "schemaVersion": 2,
+      "owner": {
+        "userId": "u-1001",
+        "organizationId": "org-42",
+        "scope": "workbench"
+      },
+      "savedAt": 1798910882999,
+      "splitRatio": 0.62,
+      "panes": {
+        "left": {
+          "activeKey": "chat",
+          "tabs": [
+            {
+              "id": "chat",
+              "label": "Agent Chat · 空态"
+            },
+            {
+              "id": "board",
+              "label": "任务看板"
+            }
+          ]
+        },
+        "right": {
+          "activeKey": "workflow",
+          "tabs": [
+            {
+              "id": "workflow",
+              "label": "工作流画布"
+            }
+          ]
+        }
+      },
+      "focusedPane": "right",
+      "maxPane": null,
+      "dock": {
+        "collapsed": false,
+        "maximized": false,
+        "activeTab": "events"
+      },
+      "inspector": {
+        "collapsed": false,
+        "pinned": false
+      }
+    },
+    "activeTabs": [
+      "Agent Chat · 空态",
+      "工作流画布",
+      "运行事件"
+    ],
+    "dockCollapsed": false,
+    "pinnedTag": false,
+    "siderWidths": [
+      68,
+      258,
+      276
+    ]
+  },
+  "badtab": {
+    "raw": "{\"schemaVersion\":2,\"owner\":{\"userId\":\"u-1001\",\"organizationId\":\"org-42\",\"scope\":\"workbench\"},\"savedAt\":1798910884720,\"splitRatio\":0.72,\"panes\":{\"left\":{\"activeKey\":\"chat\",\"tabs\":[{\"id\":\"chat\",\"label\":\"Agent Chat · 空态\"}]},\"right\":{\"activeKey\":\"workflow\",\"tabs\":[{\"id\":\"workflow\",\"label\":\"工作流画布\"}]}},\"focusedPane\":\"left\",\"maxPane\":null,\"dock\":{\"collapsed\":true,\"maximized\":false,\"activeTab\":\"tests\"},\"inspector\":{\"collapsed\":false,\"pinned\":true}}",
+    "parsed": {
+      "schemaVersion": 2,
+      "owner": {
+        "userId": "u-1001",
+        "organizationId": "org-42",
+        "scope": "workbench"
+      },
+      "savedAt": 1798910884720,
+      "splitRatio": 0.72,
+      "panes": {
+        "left": {
+          "activeKey": "chat",
+          "tabs": [
+            {
+              "id": "chat",
+              "label": "Agent Chat · 空态"
+            }
+          ]
+        },
+        "right": {
+          "activeKey": "workflow",
+          "tabs": [
+            {
+              "id": "workflow",
+              "label": "工作流画布"
+            }
+          ]
+        }
+      },
+      "focusedPane": "left",
+      "maxPane": null,
+      "dock": {
+        "collapsed": true,
+        "maximized": false,
+        "activeTab": "tests"
+      },
+      "inspector": {
+        "collapsed": false,
+        "pinned": true
+      }
+    },
+    "activeTabs": [
+      "Agent Chat · 空态",
+      "工作流画布",
+      "测试输出"
+    ],
+    "dockCollapsed": true,
+    "pinnedTag": true,
+    "siderWidths": [
+      68,
+      258,
+      276
+    ]
+  },
+  "beforeNoOwner": [
+    "maestro:layout:v2:u-1001:org-42:workbench"
+  ],
+  "afterNoOwner": [
+    "maestro:layout:v2:u-1001:org-42:workbench"
+  ]
+}

@@ -94,6 +94,8 @@ export function layoutReducer(state: LayoutStoreState, action: LayoutStoreAction
 export interface LayoutStore {
   getState: () => LayoutStoreState;
   dispatch: (action: LayoutStoreAction) => void;
+  /** I1-T06：以持久化恢复的布局壳状态整体替换当前状态（不经过 reducer） */
+  hydrateState: (next: LayoutStoreState) => void;
   subscribe: (listener: () => void) => () => void;
 }
 
@@ -105,6 +107,10 @@ export function createLayoutStore(initial: LayoutStoreState = INITIAL_LAYOUT_STA
     dispatch: (action) => {
       const next = layoutReducer(state, action);
       if (next === state) return;
+      state = next;
+      listeners.forEach((listener) => listener());
+    },
+    hydrateState: (next) => {
       state = next;
       listeners.forEach((listener) => listener());
     },
