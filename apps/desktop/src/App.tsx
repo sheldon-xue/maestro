@@ -1,9 +1,12 @@
-// Maestro Workbench 分区骨架（I1-T01）
+// Maestro Workbench 分区骨架（I1-T01 → I1-T02）
+// I1-T02 新增：state 路由（7 入口全可达 + ?route= URL query 初始化）、
+// WorkspaceTree 按路由切换数据源（原型 renderTree L164-188）、Tree 选中联动 Inspector 标题、
+// 非 workbench 路由渲染占位内容页（页面内容移交后续域卡）。
 // 用 antd Layout 组装分区（对应原型分区见各组件顶部注释）：
 // 1 AppBar（顶栏） 2 GlobalRail（rail 7 导航） 3 WorkspaceTree 4 双 Pane + Tab 5 Inspector 6 Bottom Dock
 // 次级分区：G0.3 横幅（原型 `.g03-banner`，静态 Alert）+ ContextBar（原型 `.contextbar`，随路由）
 // UI-FW：antd 默认主题、仅亮色；无视觉 token 定制、无全局样式覆盖。
-import { Alert, Layout } from "antd";
+import { Alert, Empty, Layout, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 import AppBar from "./layout/AppBar";
 import BottomDock from "./layout/BottomDock";
@@ -16,6 +19,13 @@ import Pane from "./layout/Pane";
 import type { PaneState } from "./layout/Pane";
 import { makeInitialPane } from "./layout/Pane";
 import WorkspaceTree from "./layout/WorkspaceTree";
+import {
+  ROUTE_DEFAULT_SELECTED,
+  ROUTE_LABELS,
+  ROUTE_TREE_DATA,
+  findNodeTitle,
+  parseRouteParam,
+} from "./navigation/routes";
 
 const { Header, Sider, Content } = Layout;
 
@@ -37,24 +47,61 @@ const INITIAL_RIGHT: PaneState = makeInitialPane([
   { id: "policy", label: "权限 / 策略设置" },
 ]);
 
-const RAIL_LABELS: Record<RailRoute, string> = {
-  workbench: "工作台",
-  work: "工作中心",
-  org: "AI 组织",
-  workflows: "工作流",
-  knowledge: "知识中心",
-  quality: "质量治理",
-  settings: "设置",
-};
+/** 非 workbench 路由的占位内容页（标注路由名与「占位页」，内容移交后续域卡） */
+function RoutePlaceholder({ route }: { route: RailRoute }) {
+  return (
+    <div
+      style={{
+        flex: 1,
+        minWidth: 0,
+        display: "grid",
+        placeItems: "center",
+        background: "#fff",
+        border: "1px solid rgba(5,5,5,0.06)",
+        borderRadius: 8,
+      }}
+    >
+      <Empty
+        image={Empty.PRESENTED_IMAGE_SIMPLE}
+        description={
+          <span>
+            {ROUTE_LABELS[route]} · route: <Typography.Text code>{route}</Typography.Text> — 占位页
+          </span>
+        }
+      >
+        <Tag>内容移交后续迭代 · 演示数据 / UNSUPPORTED</Tag>
+      </Empty>
+    </div>
+  );
+}
 
 export default function App() {
-  const [activeRoute, setActiveRoute] = useState<RailRoute>("workbench");
-  const [selectedTreeKeys, setSelectedTreeKeys] = useState<string[]>(["MAESTRO-142"]);
+  // state 路由：初始值来自 ?route= URL query（非法值回退 workbench，见 parseRouteParam）
+  const [activeRoute, setActiveRoute] = useState<RailRoute>(() =>
+    parseRouteParam(new URLSearchParams(window.location.search).get("route")),
+  );
+  // Tree 选中：初始为当前路由的默认选中行（原型 active 行，见 ROUTE_DEFAULT_SELECTED）
+  const [selectedTreeKeys, setSelectedTreeKeys] = useState<string[]>(() =>
+    ROUTE_DEFAULT_SELECTED[activeRoute],
+  );
   const [leftPane, setLeftPane] = useState<PaneState>(INITIAL_LEFT);
   const [rightPane, setRightPane] = useState<PaneState>(INITIAL_RIGHT);
   const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [dockTab, setDockTab] = useState<DockTabKey>("events");
+
+  // 路由切换：联动重置 Tree 选中为该路由默认行（原型 setRoute → renderTree active 行）
+  const handleRouteChange = useCallback((route: RailRoute): void => {
+    setActiveRoute(route);
+    setSelectedTreeKeys(ROUTE_DEFAULT_SELECTED[route]);
+  }, []);
+
+  // ?route= 写回 URL（仅 replaceState，不触发导航；便于截图取证与后续 E2E）
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("route", activeRoute);
+    window.history.replaceState(null, "", url.toString());
+  }, [activeRoute]);
 
   // 快捷键占位（以原型为准：⌘K / Ctrl+K 搜索、Escape 关闭浮层；原型未定义的不发明）
   useEffect(() => {
@@ -99,9 +146,15 @@ export default function App() {
     });
   }, []);
 
+  // Tree 选中 → Inspector 标题联动（当前路由树数据中按 key 反查标题）
+  const selectedTreeTitle =
+    selectedTreeKeys.length > 0
+      ? findNodeTitle(ROUTE_TREE_DATA[activeRoute], selectedTreeKeys[0])
+      : null;
+
   return (
     <Layout style={{ height: "100vh", minWidth: 800 }}>
-      {/* 分区 1：App Bar */}
+      {/* 分区 1：App Bar（面包屑随路由） */}
       <Header
         style={{
           height: 58,
@@ -111,7 +164,7 @@ export default function App() {
           lineHeight: "normal",
         }}
       >
-        <AppBar activeRouteLabel={RAIL_LABELS[activeRoute]} workItemId="MAESTRO-142" />
+        <AppBar activeRouteLabel={ROUTE_LABELS[activeRoute]} workItemId="MAESTRO-142" />
       </Header>
 
       {/* G0.3 横幅：原型 `.g03-banner`，纯静态提示（演示数据 / UNSUPPORTED / 壳交互 NOT_TESTED） */}
@@ -123,23 +176,27 @@ export default function App() {
       />
 
       <Layout style={{ minHeight: 0, flex: 1 }}>
-        {/* 分区 2：rail 7 导航 */}
+        {/* 分区 2：rail 7 导航（点击切换 state 路由） */}
         <Sider width={68} theme="light" style={{ background: "#fff", height: "100%", overflow: "auto" }}>
-          <GlobalRail activeRoute={activeRoute} onRouteChange={setActiveRoute} />
+          <GlobalRail activeRoute={activeRoute} onRouteChange={handleRouteChange} />
         </Sider>
 
-        {/* 中央列：ContextBar +（Workspace Tree / 双 Pane + Bottom Dock / Inspector） */}
+        {/* 中央列：ContextBar +（Workspace Tree / 主内容 / Inspector） */}
         <Layout style={{ minHeight: 0, height: "100%", display: "flex", flexDirection: "column" }}>
           {/* 次级分区：ContextBar（原型 `.contextbar`，随路由渲染标题与操作占位） */}
           <ContextBar activeRoute={activeRoute} />
 
           <Layout style={{ minHeight: 0, flex: 1 }}>
-            {/* 分区 3：Workspace Tree */}
+            {/* 分区 3：Workspace Tree（数据源随路由切换） */}
             <Sider width={258} theme="light" style={{ background: "#fff", height: "100%" }}>
-              <WorkspaceTree selectedKeys={selectedTreeKeys} onSelect={setSelectedTreeKeys} />
+              <WorkspaceTree
+                route={activeRoute}
+                selectedKeys={selectedTreeKeys}
+                onSelect={setSelectedTreeKeys}
+              />
             </Sider>
 
-            {/* 中列：双 Pane + Bottom Dock */}
+            {/* 中列：主内容 + Bottom Dock（workbench 为双 Pane，其余路由为占位页） */}
             <Layout
               style={{
                 background: "#f7f9fc",
@@ -159,21 +216,27 @@ export default function App() {
                   overflow: "hidden",
                 }}
               >
-                {/* 分区 4：双 Pane + Tab（两 Pane 独立操作） */}
-                <Pane
-                  paneKey="left"
-                  state={leftPane}
-                  onActivate={handlePaneActivate}
-                  onAdd={handlePaneAdd}
-                  onClose={handlePaneClose}
-                />
-                <Pane
-                  paneKey="right"
-                  state={rightPane}
-                  onActivate={handlePaneActivate}
-                  onAdd={handlePaneAdd}
-                  onClose={handlePaneClose}
-                />
+                {activeRoute === "workbench" ? (
+                  <>
+                    {/* 分区 4：双 Pane + Tab（两 Pane 独立操作） */}
+                    <Pane
+                      paneKey="left"
+                      state={leftPane}
+                      onActivate={handlePaneActivate}
+                      onAdd={handlePaneAdd}
+                      onClose={handlePaneClose}
+                    />
+                    <Pane
+                      paneKey="right"
+                      state={rightPane}
+                      onActivate={handlePaneActivate}
+                      onAdd={handlePaneAdd}
+                      onClose={handlePaneClose}
+                    />
+                  </>
+                ) : (
+                  <RoutePlaceholder route={activeRoute} />
+                )}
               </Content>
 
               {/* 分区 6：Bottom Dock */}
@@ -185,7 +248,7 @@ export default function App() {
               />
             </Layout>
 
-            {/* 分区 5：Inspector */}
+            {/* 分区 5：Inspector（标题随 Tree 选中联动，内容仍占位） */}
             <Sider
               width={inspectorCollapsed ? 28 : 276}
               theme="light"
@@ -195,6 +258,7 @@ export default function App() {
                 collapsed={inspectorCollapsed}
                 onToggle={() => setInspectorCollapsed((prev) => !prev)}
                 workItemId="MAESTRO-142"
+                selectedTitle={selectedTreeTitle ?? undefined}
               />
             </Sider>
           </Layout>

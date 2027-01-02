@@ -7,6 +7,8 @@ export interface InspectorProps {
   collapsed: boolean;
   onToggle: () => void;
   workItemId: string;
+  /** Workspace Tree 当前选中行标题（I1-T02 联动：缺省回退 workItemId，内容仍占位） */
+  selectedTitle?: string;
 }
 
 /** 原型 .inspector-section 的 kv 示例数据（工作项详情占位） */
@@ -17,7 +19,7 @@ const KV_ROWS: ReadonlyArray<readonly [string, string]> = [
   ["进度", "68%"],
 ];
 
-export default function Inspector({ collapsed, onToggle, workItemId }: InspectorProps) {
+export default function Inspector({ collapsed, onToggle, workItemId, selectedTitle }: InspectorProps) {
   if (collapsed) {
     // 折叠后留可展开手柄
     return (
@@ -83,7 +85,7 @@ export default function Inspector({ collapsed, onToggle, workItemId }: Inspector
             WORKITEM
           </Typography.Text>
           <Typography.Title level={5} style={{ margin: "8px 0 2px" }}>
-            {workItemId}
+            {selectedTitle ?? workItemId}
           </Typography.Title>
           <Typography.Paragraph type="secondary" style={{ fontSize: 10, marginBottom: 8 }}>
             重构工作项详情与多面板 Workspace
